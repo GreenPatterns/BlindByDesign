@@ -1,0 +1,22 @@
+{
+ "network": "lethe",
+ "dataset": "Photo",
+ "deleted_users": {
+  "queries": 50,
+  "candidates": 7650,
+  "lowest_rank_correlation": -0.6282898446443383,
+  "largest_difference_of_centred_scores": 1.2634951120050308,
+  "spread_of_scores": 0.9886357941630851,
+  "median_rank_correlation": 0.21843017307066873
+ },
+ "users_with_edges": {
+  "queries": 50,
+  "candidates": 7650,
+  "lowest_rank_correlation": -0.5396974392488006,
+  "largest_difference_of_centred_scores": 1.2183145385306686,
+  "spread_of_scores": 0.9961883017894324,
+  "median_rank_correlation": 0.20900240995934122
+ },
+ "largest_difference_of_deleted_embeddings": 15.494109153747559,
+ "largest_difference_of_other_embeddings": 9.188638478517532
+}

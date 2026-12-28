@@ -1,0 +1,12 @@
+{
+ "bitcoinotc": {
+  "models": 480,
+  "seconds_per_model": 288.37291666666675,
+  "core_hours": 38.44972222222223
+ },
+ "bitcoinalpha": {
+  "models": 480,
+  "seconds_per_model": 200.80104166666663,
+  "core_hours": 26.773472222222217
+ }
+}

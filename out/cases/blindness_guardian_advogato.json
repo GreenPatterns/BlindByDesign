@@ -1,0 +1,20 @@
+{
+ "network": "guardian",
+ "dataset": "advogato",
+ "deleted_users": {
+  "queries": 50,
+  "candidates": 5280,
+  "lowest_rank_correlation": 0.9999999999999999,
+  "largest_difference_of_centred_scores": 0.0,
+  "spread_of_scores": 13.860810898134334
+ },
+ "users_with_edges": {
+  "queries": 50,
+  "candidates": 5280,
+  "lowest_rank_correlation": 0.9999999999999999,
+  "largest_difference_of_centred_scores": 4.440892098500626e-15,
+  "spread_of_scores": 13.860810898134334
+ },
+ "largest_difference_of_deleted_embeddings": 0.0,
+ "largest_difference_of_other_embeddings": 1.999984622001648
+}

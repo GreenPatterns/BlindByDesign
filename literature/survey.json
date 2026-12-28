@@ -1,0 +1,143 @@
+{
+ "counts": {
+  "methods": 16,
+  "read": 15,
+  "attack": 14,
+  "membership": 10,
+  "links": 3,
+  "original": 9,
+  "retrain": 9,
+  "both": 7,
+  "neither": 3
+ },
+ "methods": [
+  {
+   "method": "GraphEraser",
+   "venue": "CCS 2022",
+   "attack": "membership",
+   "on_original": false,
+   "on_retrain": true,
+   "evidence": "Table 9: attack AUC against GraphEraser and against models retrained from scratch; the attacker reads the original and the unlearned model"
+  },
+  {
+   "method": "GUIDE",
+   "venue": "USENIX Sec. 2023",
+   "attack": "membership",
+   "on_original": false,
+   "on_retrain": false,
+   "evidence": "Section 5.7, Table 5: AUC 48-56%, 'close to 50% (random guess)'; the attacker reads the original and the unlearned model"
+  },
+  {
+   "method": "GraphRevoker",
+   "venue": "WWW 2024",
+   "attack": "injected data",
+   "on_original": true,
+   "on_retrain": true,
+   "evidence": "Appendix, Figure 3: F1 of the model without the injected nodes, with them and after unlearning them"
+  },
+  {
+   "method": "GIF",
+   "venue": "WWW 2023",
+   "attack": "injected data",
+   "on_original": true,
+   "on_retrain": false,
+   "evidence": "Section 4.3, Figure 2: F1 on graphs with adversarial edges ('Corrupted') and after unlearning them"
+  },
+  {
+   "method": "CGU",
+   "venue": "ICLR 2023",
+   "attack": "membership",
+   "on_original": true,
+   "on_retrain": true,
+   "evidence": "openreview.net/forum?id=fhcu4FBLciL, Figure 3(h), Figure 7 and Appendix A.2: attack of Olatunji et al. after deleting nodes of Cora, for the original model, CGU and a retrain; states that the attack still finds removed nodes after full retraining and that its use as a measure of unlearning is not clear; the preprint arXiv:2206.09140 runs no attack"
+  },
+  {
+   "method": "CEU",
+   "venue": "KDD 2023",
+   "attack": "links",
+   "on_original": true,
+   "on_retrain": true,
+   "evidence": "full version at par.nsf.gov/servlets/purl/10506539, Tables 2, 3 and 8: AUC of StealLink on the removed edges with columns for the original model and for retraining; 'AUC close to 0.5 indicates that the model has removed the requested edges'; in the public code (kunwu522/certified_edge_unlearning, commit 1afbbff) the original model reads the graph with the removed edges and the retrain the graph without them"
+  },
+  {
+   "method": "GST",
+   "venue": "WWW 2023",
+   "attack": null,
+   "on_original": false,
+   "on_retrain": false,
+   "evidence": "arXiv:2211.03216 reports no attack"
+  },
+  {
+   "method": "IDEA",
+   "venue": "KDD 2024",
+   "attack": "membership, links",
+   "on_original": false,
+   "on_retrain": false,
+   "evidence": "Table 2: AUC of MIA-Graph and StealLink after unlearning; 'a lower AUC score represents better unlearning performance'"
+  },
+  {
+   "method": "ScaleGUN",
+   "venue": "ICLR 2025",
+   "attack": "membership, injected data",
+   "on_original": true,
+   "on_retrain": true,
+   "evidence": "Table 4: replay test with rows Origin and Retrain; Table 12: ratio of presence probabilities before and after, with a row for retraining; states that membership inference is not suitable"
+  },
+  {
+   "method": "GNNDelete",
+   "venue": "ICLR 2023",
+   "attack": "membership",
+   "on_original": true,
+   "on_retrain": true,
+   "evidence": "Table 2 and Appendix C.1: ratio of presence probabilities before and after deletion, with a row for retraining (1.255 for DBLP and GCN, against 1.266 for GNNDelete)"
+  },
+  {
+   "method": "MEGU",
+   "venue": "AAAI 2024",
+   "attack": "injected data",
+   "on_original": true,
+   "on_retrain": false,
+   "evidence": "Figure 2: accuracy with noisy edges; 'vanilla train' is trained on the noisy graph"
+  },
+  {
+   "method": "SGU",
+   "venue": "arXiv 2025",
+   "attack": "membership, links, injected data",
+   "on_original": false,
+   "on_retrain": false,
+   "evidence": "Tables 1, 5 and 9, Figure 3 (arXiv:2501.11823): 'an AUC close to 0.5 implies complete forgetting'; the node attacker reads the original and the unlearned model"
+  },
+  {
+   "method": "D2DGN",
+   "venue": "arXiv 2023",
+   "attack": "membership",
+   "on_original": true,
+   "on_retrain": true,
+   "evidence": "Table IV (arXiv:2309.16173): ratio of presence probabilities before and after, with a row for the retrained model (Gold)"
+  },
+  {
+   "method": "GUKD",
+   "venue": "ICICS 2023",
+   "attack": "?",
+   "on_original": null,
+   "on_retrain": null,
+   "evidence": "not read: no free full text"
+  },
+  {
+   "method": "Projector",
+   "venue": "AISTATS 2023",
+   "attack": "membership",
+   "on_original": true,
+   "on_retrain": true,
+   "evidence": "Appendix A.2, Table 5 (arXiv:2302.08990): share of deleted nodes called untrained before unlearning, after retraining and after Projector"
+  },
+  {
+   "method": "UtU",
+   "venue": "WWW 2024",
+   "attack": "membership",
+   "on_original": false,
+   "on_retrain": true,
+   "evidence": "Table 3: attack AUC after unlearning, with a column for retraining"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "network": "idea_GCN",
+ "dataset": "Cora",
+ "deleted_users": {
+  "queries": 50,
+  "candidates": 2708,
+  "lowest_rank_correlation": 1.0,
+  "largest_difference_of_centred_scores": 0.0,
+  "spread_of_scores": 3.506271528759101,
+  "median_rank_correlation": 1.0
+ },
+ "users_with_edges": {
+  "queries": 50,
+  "candidates": 2708,
+  "lowest_rank_correlation": -0.47056704894791884,
+  "largest_difference_of_centred_scores": 27.795940409175845,
+  "spread_of_scores": 15.679642211943696,
+  "median_rank_correlation": 0.2187592143210345
+ },
+ "largest_difference_of_deleted_embeddings": 0.0,
+ "largest_difference_of_other_embeddings": 18.294996976852417
+}

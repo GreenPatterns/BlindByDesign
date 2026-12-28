@@ -1,0 +1,2 @@
+# keep every file byte for byte, so that SHA256SUMS holds on every system
+* -text

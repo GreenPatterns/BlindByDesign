@@ -1,0 +1,17 @@
+Third-party components
+======================
+
+1. base/fedlab: federated training, adapted from FedLab (https://github.com/SMILELab-FL/FedLab, Zeng et al., JMLR 24(100),
+   2023), Apache-2.0. The licence text is in base/licenses/APACHE-2.0.txt.
+2. base/trustmodel: an implementation of the trust model that the paper studies. Its architecture is the one described in
+   arXiv:2510.07620 (DGTEN), with the selective state-space layer described in arXiv:2312.00752 (Mamba).
+3. base/data: the signed trust networks soc-sign-bitcoin-otc and soc-sign-bitcoin-alpha of the Stanford Network Analysis
+   Project (https://snap.stanford.edu/data). base/data/from_snap.py makes our files from the original downloads. The original
+   terms apply. The repository of TrustGuard has the same two graphs in the same form.
+4. base/analysis/unlearn_extra.py follows the deletion operator in the public code of GNNDelete
+   (https://github.com/mims-harvard/GNNDelete, MIT, Copyright (c) 2023 Machine Learning for Medicine and Science @ Harvard).
+5. fetch.py downloads code and data of GNNDelete, IDEA, Lethe, TrustGuard and Guardian from the repositories of their authors.
+   We did not copy any of these files into this artifact. vendor/FILES.txt lists them. TrustGuard and Guardian come without a
+   licence.
+
+All other code is original and released under the MIT licence in LICENSE.

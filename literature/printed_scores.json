@@ -1,0 +1,16 @@
+{
+ "about": "Scores as printed by the authors, for comparison with our reruns. Mean and spread over runs as printed.",
+ "gnndelete_auc_DBLP": {"source": "GNNDelete (ICLR 2023), Table 1 and Table 18: DBLP, GCN, 2.5% of the edges, drawn within two hops of the test edges, AUROC on the deleted edges", "retrain": 0.506, "retrain_spread": 0.013, "method": 0.748, "method_spread": 0.006, "retrain_test_edges": 0.964},
+ "gnndelete_auc_PubMed": {"source": "GNNDelete (ICLR 2023), Table 16: PubMed, GCN, 2.5% of the edges, drawn within two hops of the test edges, AUROC on the deleted edges", "retrain": 0.499, "retrain_spread": 0.019, "method": 0.739, "method_spread": 0.010, "retrain_test_edges": 0.968},
+ "gnndelete_ratio_DBLP": {"source": "GNNDelete (ICLR 2023), Table 2: DBLP, GCN, 2.5% of the edges, membership ratio", "retrain": 1.255, "retrain_spread": 0.207, "method": 1.266, "method_spread": 0.106},
+ "lethe_hard_Photo": {"source": "Lethe (NeurIPS 2026), Table 3: Amazon Photo, GCN, 5% of the edges with the highest centrality, link stealing", "original": 0.639, "retrain": 0.635},
+ "idea_Cora": {"source": "IDEA (KDD 2024), README of the public code: Cora, SGC, attack on the original model, in percent", "original": 71.10, "original_spread": 2.1},
+ "idea_method_Cora": {"source": "IDEA (KDD 2024), Table 2: Cora, SGC, edge unlearning, attack AUC in percent, lower counts as better: IDEA 50.11 +- 0.9, Random 55.64, BEKM 51.81, BLPA 50.84, CGU 66.52", "method": 0.5011, "method_spread": 0.009, "others_low": 0.5084, "others_high": 0.6652},
+ "ceu_Cora_original": {"source": "CEU (KDD 2023), Table 2: Cora, linear GCN, link stealing on the original model, lowest and highest over the numbers of deleted edges", "low": 0.930, "high": 0.936},
+ "ceu_Cora_retrain": {"source": "CEU (KDD 2023), Table 2: Cora, linear GCN, link stealing on the exact retrain, lowest and highest over the numbers of deleted edges", "low": 0.577, "high": 0.589},
+ "zhao_Alpha": {"source": "Zhao et al. (arXiv 2511.14168, preprint of KDD 2026): BitcoinAlpha, SGCN, membership AUC in percent, lower counts as better", "method": 0.3271, "retrain": 0.5573},
+ "zhao_both_graphs": {"source": "Zhao et al. (arXiv 2511.14168v1), Table 1, 2.5% of the edges: MI-AUC in percent of their method and of exact retraining for SGCN, SNEA, SDGNN and SiGAT",
+  "method": {"BitcoinAlpha": [32.71, 41.30, 54.44, 43.36], "BitcoinOTC": [34.76, 30.15, 50.11, 53.77]}, "retrain": {"BitcoinAlpha": [55.73, 55.30, 37.22, 59.77], "BitcoinOTC": [44.26, 44.92, 42.75, 54.56]}},
+ "luo_both_graphs": {"source": "Luo et al. (arXiv 2510.26092, preprint of ICASSP 2026), Table 5, 0.5% of the edges: membership AUC in percent on the original models and after their method for SGCN, SNEA and SDGNN; no value for exact retraining",
+  "original": {"BitcoinAlpha": [69.1, 70.5, 70.8], "BitcoinOTC": [72.8, 73.9, 74.2]}, "method": {"BitcoinAlpha": [51.4, 51.0, 51.2], "BitcoinOTC": [52.0, 51.2, 51.3]}}
+}

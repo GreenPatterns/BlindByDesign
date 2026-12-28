@@ -1,0 +1,22 @@
+{
+ "network": "idea_SGC",
+ "dataset": "CiteSeer",
+ "deleted_users": {
+  "queries": 50,
+  "candidates": 3327,
+  "lowest_rank_correlation": 1.0,
+  "largest_difference_of_centred_scores": 0.0,
+  "spread_of_scores": 4.865824400138468,
+  "median_rank_correlation": 1.0
+ },
+ "users_with_edges": {
+  "queries": 50,
+  "candidates": 3327,
+  "lowest_rank_correlation": -0.6200341992942277,
+  "largest_difference_of_centred_scores": 19.09858931903757,
+  "spread_of_scores": 13.017791221695136,
+  "median_rank_correlation": 0.09995643829061795
+ },
+ "largest_difference_of_deleted_embeddings": 0.0,
+ "largest_difference_of_other_embeddings": 10.015134572982788
+}

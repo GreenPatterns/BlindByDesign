@@ -1,0 +1,74 @@
+{
+ "settings": {
+  "finetune": "finetune_long",
+  "flip": "flip_slow",
+  "ascent": "ascent_step",
+  "gnndelete": "gnndelete_state",
+  "influence": "influence_10"
+ },
+ "folders": {
+  "finetune": "finetune_long",
+  "flip": "flip_slow",
+  "ascent": "ascent_step",
+  "gnndelete": "gnndelete_state",
+  "influence": "influence_10",
+  "push": "push"
+ },
+ "original": 0.29990584522964364,
+ "methods": {
+  "finetune": {
+   "mcc": {
+    "finetune_slow": 0.30815433509876683,
+    "finetune_fast": 0.29688042899775186,
+    "finetune_short": 0.29974118507443726,
+    "finetune_long": 0.3121564240618809,
+    "finetune_plan": 0.31045687165301733
+   },
+   "complete": true,
+   "best": "finetune_long"
+  },
+  "flip": {
+   "mcc": {
+    "flip_slow": 0.32016302172933503,
+    "flip_fast": 0.3137915780732585,
+    "flip_short": 0.30808176323475334,
+    "flip_long": 0.3175084992332206,
+    "flip_plan": 0.319274926857512
+   },
+   "complete": true,
+   "best": "flip_slow"
+  },
+  "ascent": {
+   "mcc": {
+    "ascent_slow": 0.3039342803605892,
+    "ascent_weak": 0.30931455445827194,
+    "ascent_step": 0.3102721953949205,
+    "ascent_slowstep": 0.30449489144218855,
+    "ascent_plan": 0.30479778609045405
+   },
+   "complete": true,
+   "best": "ascent_step"
+  },
+  "gnndelete": {
+   "mcc": {
+    "gnndelete_state": 0.3109950146128214,
+    "gnndelete_statefast": 0.29433394919345346,
+    "gnndelete_stateid": 0.2966477130459205,
+    "gnndelete_stateidkeep": 0.29844534895105584,
+    "gnndelete_plan": 0.01529995444933087
+   },
+   "complete": true,
+   "best": "gnndelete_state"
+  },
+  "influence": {
+   "mcc": {
+    "influence_10": 0.34053207424051213,
+    "influence_30": 0.34041091229686316,
+    "influence_300": 0.17425353351283013,
+    "influence_plan": 0.28612662070176703
+   },
+   "complete": true,
+   "best": "influence_10"
+  }
+ }
+}
