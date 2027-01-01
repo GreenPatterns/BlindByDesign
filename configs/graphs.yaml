@@ -1,0 +1,9 @@
+# The two trust graphs (Section 5, "Graphs and training"). data/README.md describes the files.
+bitcoinotc:
+  title: BitcoinOTC
+  short: otc               # prefix in the names of results/reference/numbers.json
+  nodes: 5881
+bitcoinalpha:
+  title: BitcoinAlpha
+  short: alp
+  nodes: 3783

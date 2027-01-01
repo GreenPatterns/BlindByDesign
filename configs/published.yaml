@@ -1,0 +1,23 @@
+# The three published evaluations and the published trust models (Section 6.1 and Appendix E). Everything else follows the authors' code.
+gnndelete:
+  splits: {DBLP: 24, PubMed: 24}
+  share: 0.025             # of the training edges that are deleted
+  epochs: 2000
+  validate_every: 500
+idea:
+  splits: {Cora: 48, CiteSeer: 48, PubMed: 48}
+  share: 0.05
+  epochs: 3000
+  noise: 0.6               # standard deviation of the noise that IDEA adds to every weight
+  recursion:               # iterations and scale of the influence update
+    Cora: [100, 500.0]
+    CiteSeer: [100, 500.0]
+    PubMed: [10000, 50000.0]
+lethe:
+  splits: {easy: 24, hard: 24}   # both on Amazon Photo
+  share: 0.05
+  epochs: 100
+  probes: 200
+trust_models:
+  trustguard_splits: 24
+  blindness: [[trustguard, bitcoinotc], [trustguard, bitcoinalpha], [guardian, advogato], [signedgcn, bitcoinotc], [signedgcn, bitcoinalpha]]

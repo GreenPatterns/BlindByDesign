@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="960" height="488" role="img" aria-labelledby="modules-title modules-desc" style="min-width:960px">
+<title id="modules-title">Modules of the package</title>
+<desc id="modules-desc">Five layers: commands; runs and analysis; the methods, which are attacks, unlearning and published evaluations; the foundation with the crossed test and the trust model; and the inputs. Each layer uses itself and the layers below it.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E6E6E"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#C1500A"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0072B2"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="24" y="24" width="912" height="76" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="40" y="67" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Commands</text>
+<rect x="184" y="34" width="362" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="365" y="58" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">scripts/</text>
+<text x="365" y="77" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">one script per step of the README</text>
+<rect x="558" y="34" width="362" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="739" y="58" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">Makefile</text>
+<text x="739" y="77" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">the evaluation levels</text>
+<rect x="24" y="112" width="912" height="76" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="40" y="155" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Runs and analysis</text>
+<rect x="184" y="122" width="362" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="365" y="146" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">runs/</text>
+<text x="365" y="165" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">tasks, workers and their queue</text>
+<rect x="558" y="122" width="362" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="739" y="146" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">analysis/</text>
+<text x="739" y="165" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">from scores to numbers, tables, plots</text>
+<rect x="24" y="200" width="912" height="76" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="40" y="243" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Methods</text>
+<rect x="184" y="210" width="237.333" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="302.667" y="234" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">attacks/</text>
+<text x="302.667" y="253" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">four adversaries, link attack</text>
+<rect x="433.333" y="210" width="237.333" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="552" y="234" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">unlearning/</text>
+<text x="552" y="253" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">five methods, one control</text>
+<rect x="682.667" y="210" width="237.333" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="801.333" y="234" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">published/</text>
+<text x="801.333" y="253" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">evaluations of other authors</text>
+<rect x="24" y="288" width="912" height="76" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="40" y="331" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Foundation</text>
+<rect x="184" y="298" width="362" height="56" rx="6" fill="#FDF2EA" stroke="#C1500A" stroke-width="1.6"/>
+<text x="365" y="322" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">core/</text>
+<text x="365" y="341" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">crossed test; data, groups, seeds</text>
+<rect x="558" y="298" width="362" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="739" y="322" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">models/</text>
+<text x="739" y="341" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">trust model, training, readout</text>
+<rect x="24" y="376" width="912" height="76" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="40" y="419" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Inputs</text>
+<rect x="184" y="386" width="175" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="271.5" y="410" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">configs/</text>
+<text x="271.5" y="429" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">all parameters</text>
+<rect x="371" y="386" width="175" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="458.5" y="410" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">data/</text>
+<text x="458.5" y="429" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">graphs, audited nodes</text>
+<rect x="558" y="386" width="175" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="645.5" y="410" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">results/scores</text>
+<text x="645.5" y="429" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">archived scores</text>
+<rect x="745" y="386" width="175" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="832.5" y="410" font-size="13" fill="#333333" font-weight="600" text-anchor="middle" font-family="'Geist Mono', Menlo, Consolas, monospace">third_party/</text>
+<text x="832.5" y="429" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">downloads</text>
+<text x="24" y="472" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">A layer uses itself and the layers below it. runs/, analysis/, attacks/, unlearning/, published/, core/ and models/ lie in src/blindbydesign.</text>
+</svg>

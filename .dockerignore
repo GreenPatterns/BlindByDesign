@@ -1,0 +1,7 @@
+.git
+.venv
+runs
+results/reproduced
+third_party/*
+!third_party/FILES.txt
+**/__pycache__

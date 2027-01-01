@@ -1,116 +1,173 @@
-# Traces of deleted nodes in trust graph models: code, data and manual
+# Blind by Design: When Released-Model Attacks Cannot Evaluate Trust Graph Unlearning
 
-When a node is deleted from a graph, a model that was trained on the graph may still hold its edges. This repository measures how much of them is left (the *trace*), which adversary can read it, and how much of it an unlearning method removes. It is the anonymous artifact of a paper under double-blind review.
+Research artifact: code, data, archived scores and manual. The paper is under double-blind review, so this repository names no authors. Citation data will follow after the review.
 
-![Overview: a trust graph gives an original model and, for each random split, five models that each lack one group of nodes. Fit and adversaries go into the crossed test. Unlearning methods are rated against exact retraining.](docs/overview.png)
+**The problem.** A person leaves a platform and asks for deletion. The operator removes the person's edges from the trust graph, and a *graph unlearning* method changes the trained model so that it should forget them. The usual evidence that this worked is an attack that fails: nobody can steal the deleted edges from the
+released model. We show that this evidence can be empty. An attack can be blind to the deleted person, or it can measure how predictable an edge is and not whether the model remembers it.
 
-*Each split trains five models, and each model lacks one group of nodes. The crossed test compares the models that were trained on a node with the one that was not. The unlearning methods start from the original model and, for the rating, also from the five retrained ones (dashed).*
+**What this artifact does.** It measures what a model still holds about a deleted node, which adversary can read it, and how much of it an unlearning method removes. The core idea is the **crossed test**: train five models that each lack one random group of nodes, and compare how well models trained with and without a node fit its edges. The
+difference is the *trace*. A permutation test of it has a guaranteed error rate.
 
-| You want to | Go to | Time |
-| --- | --- | --- |
-| see the numbers of a table or a figure | [Quick start](#2-quick-start) | 2 minutes |
-| understand the method, the model and the adversaries | [How it works](#3-how-it-works) | |
-| see the results | [Results](#4-results) | |
-| check the numbers of the paper | [Check the paper step by step](#5-check-the-paper-step-by-step) | 3 minutes for all numbers, 30 minutes for all steps |
-| train models and run the attacks | [Run the experiments](#6-run-the-experiments) | 6 minutes for a small version, 44 hours on 32 cores for everything |
-| test your own model or unlearning method | [Use the code for your own work](#7-use-the-code-for-your-own-work) | |
-| find a file, or the evidence for a claim | [Sections 8 to 10](#8-what-the-paper-promises-and-where-it-is) | |
+![Overview: a trust graph gives an original model and, for each random split, five models that each lack one group of nodes. Fit and adversaries go into the crossed test. Unlearning methods are rated against exact retraining.](assets/diagrams/overview.png)
 
-**Contents:** [1 Setup](#1-setup) · [2 Quick start](#2-quick-start) · [3 How it works](#3-how-it-works) · [4 Results](#4-results) · [5 Check the paper step by step](#5-check-the-paper-step-by-step) · [6 Run the experiments](#6-run-the-experiments) · [7 Use the code for your own work](#7-use-the-code-for-your-own-work) · [8 What the paper promises](#8-what-the-paper-promises-and-where-it-is) · [9 Evidence for each claim](#9-evidence-for-each-claim) · [10 Files and formats](#10-files-and-formats) · [11 What repeats exactly](#11-what-repeats-exactly) · [12 Problems](#12-if-something-does-not-work) · [13 Words](#13-words) · [14 Licences](#14-licences)
+*Figure A. Each split trains five models, and each model lacks one group of nodes. The crossed test (orange) compares the models that were trained on a node with the one that was not. Unlearning methods start from the original model and, for their rating, also from the five retrained ones (dashed).*
 
-## 1. Setup
+**Contributions of the paper**
 
-### What you need
+1. Two failure modes of deletion evidence, blind attacks and a small range, with proofs and with measurements on published code (Tables 2 and 3).
+2. The crossed test, a permutation test with a guaranteed error rate (Theorem 4.2, Table 4).
+3. A comparison of four adversaries who know more and more about the deleted node (Table 4, Figure 2).
+4. A rating of five unlearning methods against measured exact retraining (Figure 3, Table 7).
 
-| Item | Needed |
+**Why it matters in practice.** Whoever develops or buys an unlearning method can use the crossed test to find out, before the method is used, what it leaves behind. The test also works for other models and other data: it needs only a table of fits ([example](docs/EXTENDING.md#the-crossed-test-on-your-own-models)).
+
+**Scope.** The artifact supports every table, every figure and every number in the text of the paper. It covers one network on two Bitcoin trust graphs, plus the published code of six other papers. It is a research tool for evaluating unlearning methods, and not a deletion service or a certificate of deletion. [Limitations](#limitations) has the details.
+
+## Contents
+
+[1 Artifact evaluation at a glance](#1-artifact-evaluation-at-a-glance) ·
+[2 Quick start](#2-quick-start) ·
+[3 How the system works](#3-how-the-system-works) ·
+[4 Repository structure](#4-repository-structure) ·
+[5 Installation, data and configuration](#5-installation-data-and-configuration) ·
+[6 Reproducing every result](#6-reproducing-every-result) ·
+[7 Results](#7-results) ·
+[8 From scratch](#8-from-scratch) ·
+[9 What is verified, and what is not](#9-what-is-verified-and-what-is-not) ·
+[10 Security, privacy and ethics](#10-security-privacy-and-ethics) ·
+[11 Reuse](#11-reuse) ·
+[12 Troubleshooting](#12-troubleshooting) ·
+[13 Licences](#13-licences)
+
+Detail pages: [Experiments](docs/EXPERIMENTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Architecture](docs/ARCHITECTURE.md) · [Extending](docs/EXTENDING.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Data](data/README.md) · [Results and file formats](results/README.md) · [Analysis plan](docs/PLAN.md)
+
+## 1. Artifact evaluation at a glance
+
+| Item | Details |
 | --- | --- |
-| System | Linux with Python 3.10 |
-| Hardware | any CPU, about 4 GB of disk space. Nothing here uses a GPU. Eight cores are enough for all checks |
-| Internet | only for the installation and for the code of other authors |
-| LaTeX | only to draw the three plots again: `pdflatex` with the packages `libertine` and `newtxmath` |
+| Operating system | Linux on x86-64. Verified on a Red Hat-compatible distribution (version 8) and in a Debian 12 container image. macOS and Windows are not supported |
+| Language | Python 3.10 (used for the paper). 3.11 and 3.12 give the same numbers |
+| Hardware | any CPU; eight cores and 16 GB of memory are comfortable. One process needs one core and at most 3 GB of memory. **No GPU** |
+| Disk space | 1.0 GB for the files, 0.7 GB for the Git history, 1.3 GB for the Python environment |
+| Installation | 1 minute |
+| Level 1, quick evaluation | 1 minute: installation check and the main table |
+| Level 2, main evaluation | 2 minutes: the central claims, recomputed from the archived scores |
+| Level 3, full evaluation | 20 minutes: all numbers, tables and plots, all tests, and eleven models trained from scratch |
+| Everything from scratch | 1,395 core-hours (44 hours on 32 cores), optional |
+| Data | both graphs are included; nothing to request |
+| Internet | only for the installation, and for the published evaluations of other authors (optional) |
+| Privileges | none. Nothing needs root or opens a port. Results stay in the repository; only temporary files and Matplotlib's list of fonts go elsewhere |
+| Reproducible results | Tables 2 to 9, the values in Figures 1 to 4, and every computed number in the text |
 
-### Install
-
-Download the repository, unpack it, and run all commands of this manual in its main folder.
-
-```bash
-python3.10 -m venv .venv && source .venv/bin/activate
-# PyTorch without the GPU libraries
-pip install torch==2.4.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
-```
-
-This takes about one minute and 1.3 GB. If you work with conda, replace the first line by `conda create -n traces python=3.10 && conda activate traces`. In every new terminal, activate the environment again before you go on.
-
-### Check the setup
-
-```bash
-sha256sum --quiet -c SHA256SUMS                          # prints nothing if every file is complete
-python code/tests/check_theorem.py real                  # 20 seconds, no error if the packages work
-```
-
-### Optional: code and data of other authors
-
-Only the three published evaluations and the published trust models need them. All stored results are already here.
-
-```bash
-python fetch.py            # downloads 32 files into vendor/ and compares them with recorded hashes
-```
+**What must come out.** Each level computes its numbers again and compares them with the paper. It prints `0 differ` and `everything agrees with the paper`, or it names the numbers that differ and stops with an error.
 
 ## 2. Quick start
 
+About ten minutes, of which five are training. Run all commands in the main folder of the repository.
+
 ```bash
-python show.py                           # lists all tables, figures and sections that have numbers
-python show.py "Table 4"                 # the main table with the values of the paper
-python reproduce.py --keep mine          # computes every number again: 2 to 3 minutes
-python show.py "Table 4" --from mine     # the same table with your own values
+# 1. Get the files: clone this repository, or download it as a ZIP and unpack it. Then:
+cd BlindByDesign
+
+# 2. Create an environment in .venv and install the pinned packages (1 minute)
+make setup
+
+# 3. Check the data, which is part of the repository, and the installation (20 seconds)
+make prepare-data
+make smoke-test
+
+# 4. A small experiment from the graph to the plot: train ten models, compare them with
+#    the archived ones, test them for a trace, draw the result (4 to 8 minutes on ten cores)
+make experiment
+
+# 5. The main table of the paper from the archived scores (1 minute)
+make quick
 ```
 
-If everything is right, `reproduce.py` ends with these lines:
+Without `make`, or in an environment of your own (for example conda with Python 3.10):
+
+```bash
+pip install -r requirements.txt -c constraints.txt
+python scripts/smoke_test.py
+python scripts/quick_experiment.py
+python scripts/reproduce.py "Table 4" "Figure 4"
+```
+
+**Expected output.** Every line of the smoke test begins with `ok`:
 
 ```
-numbers: 4180 compared, 0 differ
-two_tests.md: the same
-kept: mine
-everything agrees
+ok      packages       Python 3.10.14 (0 s)
+ok      files          4867 files (0 s)
+ok      configuration  bitcoinotc: 35,592 edges, bitcoinalpha: 24,186 edges (3 s)
+ok      crossed test   effect 0.2 put in, 0.217 found (p = 0.0001); without an effect p = 0.35 (0 s)
+ok      stored model   largest difference of a logit 0e+00 (2 s)
+ok      training       loss 0.822 before, 0.408 after one round (4 s)
+the installation works
 ```
 
-## 3. How it works
+The small experiment prints this (on our machine, after 4 minutes and 20 seconds with ten workers):
+
+```
+1. train 10 models of bitcoinalpha with 10 workers (folder runs/quick)
+   done after 258 s
+2. compare their scores with the archived ones
+   the same, bit by bit
+3. the crossed test on these splits
+   trace on all edges:         28.2 mnat, 95% interval    5.9 to   50.5, p = 0.0124
+   trace on trust edges:       33.5 mnat, 95% interval   -3.2 to   70.1, p = 0.0581
+   trace on distrust edges:    67.7 mnat, 95% interval -104.1 to  239.6, p = 0.4536
+4. plot: runs/quick/trace.png
+```
+
+![Trace on all trained edges, trust edges and distrust edges of BitcoinAlpha from two splits, with wide intervals.](assets/examples/quick_experiment.png)
+
+*Figure B. Illustration only: the plot of the small experiment. It uses 2 splits and the paper 96, so the intervals are wide and the values are not those of the paper.*
+
+**It worked if** the smoke test says `the installation works`, the small experiment finishes and prints `the same, bit by bit` or a difference below 0.01, and `make quick` prints `everything agrees with the paper`. On another type of processor, there can be a small difference ([why](docs/REPRODUCIBILITY.md#what-repeats-exactly)).
+
+## 3. How the system works
+
+**Words used here and in the code.** A *node* is a member of a trust graph, and the code also calls it a *user*. An *audited node* is one of the 265 (BitcoinOTC) or 94 (BitcoinAlpha) nodes whose deletion we simulate. The *fit* of an edge is minus its training loss. *Exact retraining* trains a new model without the deleted edges. It is the result that an unlearning method should reach.
+A *snapshot* is one of 22 periods of equal length, and a *client* trains on the snapshots of one of four longer periods. *MCC* (Matthews correlation coefficient) measures the utility of a model. The *second set* has other audited nodes, drawn later to confirm the result.
 
 ### The crossed test
 
-![The crossed test in three steps: train five models that each lack one group, compare the fit of the four models that saw a node with the one that did not, and shuffle which model counts as the reference.](docs/crossed-test.png)
+![The crossed test in three steps: train five models that each lack one group, compare the fit of the four models that saw a node with the one that did not, and shuffle which model counts as the reference.](assets/diagrams/crossed-test.png)
 
-*The trace compares the four models that were trained on a node with the one that was not. The shuffles show how large this difference becomes by chance.*
+*Figure C. The trace compares the four models that were trained on a node with the one that was not. The shuffles show how large this difference becomes by chance.*
 
-1. The audited nodes are split at random into five groups. Five models are trained from scratch, and each one lacks the edges of one group.
-2. All edges of a node are put back into the input of all five models. The **trace** is the mean fit of the four models that were trained on the node minus the fit of the one that was not. Its unit is *mnat*, a thousandth of a nat of the training loss per edge.
-3. The test shuffles which of the five models counts as the reference, separately in each split. The share of shuffles with an effect at least as large is the p-value, and its error rate is exact.
+1. Split the audited nodes at random into five groups. Train five models from scratch, each without the edges of one group.
+2. Put all edges of a node back into the input of all five models. The **trace** is the mean fit of the four models that were trained on the node minus the fit of the one that was not. Its unit is *mnat*, a thousandth of a nat of the training loss per edge.
+3. Shuffle which of the five models counts as the reference, separately in each split. The share of shuffles with an effect at least as large is the p-value.
 
-This is repeated for 96 random splits on each of the two graphs. The code is in `code/crossed5.py`, and `code/tests/check_theorem.py` checks it by complete enumeration of small cases.
+This is repeated for 96 random splits on each graph. The code is `src/blindbydesign/core/crossed_test.py`.
 
-### The trust model
+### Threat model
 
-![The network: random features, three message-passing layers per snapshot, a temporal layer and a head. Training: four clients, one per period, whose weights a server averages for 50 rounds.](docs/model.png)
+![Trust boundary between the operator, who holds the graph with all edges, the original model and the unlearning method, and the released objects: the current graph, the random draw behind the features and the model with its weights. Four adversaries know more and more about the deleted node.](assets/diagrams/threat-model.png)
 
-*The network scores a pair of nodes as trust or distrust. The last snapshot of each client never enters the loss and serves as a control.*
+*Figure D. The adversary joins after the deletion and sees only what is released (blue). Four adversaries differ in what they know about the deleted node u.*
 
-The two graphs, BitcoinOTC (5,881 nodes, 35,592 edges) and BitcoinAlpha (3,783 nodes, 24,186 edges), say which traders trusted or distrusted each other, and when. `base/trustmodel/` has the network and its original training loop. `code/fasttrain.py` does the same training faster, and `code/tests/check_round.py` compares the two.
+The adversary never saw an earlier model or an earlier graph. Out of scope are attacks on the difference between the models before and after a deletion, and attacks on the updates that clients exchange during training.
 
-### The adversaries
-
-All four have the released model, the current graph and the random draw behind the features. They differ in what they know about the deleted node.
-
-| Adversary | Knows | Wants to know | Code |
+| Adversary | Knows about the node | Wants to know | Code |
 | --- | --- | --- | --- |
-| Stranger | that the node existed | its trust partners or its distrust partners | `code/attack.py` |
-| Acquaintance | half of its partners | the other partners of the same kind | `code/attack.py` |
-| Observer | all its edges, without the labels | which of them were distrust | `code/rating.py` |
-| Insider | all its edges and labels | whether the model was trained on them | `code/analysis/analyze.py` |
+| Stranger | that it existed | its trust partners or its distrust partners | `attacks/partner_search.py` |
+| Acquaintance | half of its partners, with the labels | the other partners of the same kind | `attacks/partner_search.py` |
+| Observer | all its edges, without the labels | which of them were distrust | `attacks/observer.py` |
+| Insider | all its edges and labels | whether the model was trained on them | `analysis/planned.py` |
 
-### The unlearning methods
+### Trust model, data path and modules
 
-All are in `code/unlearn.py` and start from the original model. `SETTINGS` in the same file has the settings that we tried.
+![The network: random features, three message-passing layers per snapshot, a temporal layer and a head. Training: four clients, one per period, whose weights a server averages for 50 rounds.](assets/diagrams/model.png)
+
+*Figure E. The network scores a pair of nodes as trust or distrust. The last snapshot of each client never enters the loss and serves as a control.*
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the data path from the download to the training input, a diagram of the modules, and a table that links every module to its section and equations in the paper.
+
+### Unlearning methods
+
+All are in `src/blindbydesign/unlearning/methods.py` and start from the original model. Exact retraining is the target.
 
 | Method | Name in the code | What it does |
 | --- | --- | --- |
@@ -121,11 +178,200 @@ All are in `code/unlearn.py` and start from the original model. `SETTINGS` in th
 | Influence update (GIF) | `influence` | takes one step that approximates retraining |
 | Confidence push (the control) | `push` | moves the predictions for the deleted edges away from one half |
 
-Three numbers rate a method. *Kept* is the trace of a node that the method was not asked to delete, *removed* is what the method takes away from the nodes that it was asked to delete, and *left* is kept minus removed. Exact retraining goes through the same comparison and is the target.
+Three numbers rate a method. *Kept* is the trace of a node that the method was not asked to delete. *Removed* is what the method takes away from the nodes that it was asked to delete. *Left* is kept minus removed.
 
-## 4. Results
+### From the runs to the numbers
 
-Every number below comes from the stored scores, and `show.py` prints it with its table.
+![Runs are listed by queue_runs.py and worked off by run_queue.py. From the archived scores, reproduce.py computes all numbers, compares them with the reference and writes them to results/reproduced, and show.py prints them.](assets/diagrams/pipeline.png)
+
+*Figure F. The orange path starts at the archived scores and checks the paper in a few minutes. The top row trains the models again.*
+
+## 4. Repository structure
+
+```text
+├── README.md, LICENSE, NOTICE, SHA256SUMS
+├── Makefile                     the evaluation levels; `make help` lists all targets
+├── requirements.txt, constraints.txt, Dockerfile, pyproject.toml
+├── configs/                     all parameters of the experiments (YAML)
+├── data/                        the two graphs and the audited nodes, with a data card
+├── src/blindbydesign/           the package
+│   ├── core/                    the crossed test; graphs, groups, features, seeds
+│   ├── models/                  the trust model, its original and its fast training, the readout
+│   ├── attacks/                 four adversaries and the usual link attack
+│   ├── unlearning/              five unlearning methods and the control
+│   ├── published/               evaluations and trust models of other authors
+│   ├── analysis/                from scores to the numbers, tables and plots of the paper
+│   └── runs/                    the queue of training runs and its workers
+├── scripts/                     one script per step; each explains itself with --help
+├── tests/known_answers/         tests with a known answer, and second implementations
+├── examples/                    an unlearning method of your own in 25 lines
+├── results/
+│   ├── reference/               numbers, tables and plots as the paper has them
+│   ├── scores/                  archived scores of all models (1 GB)
+│   └── reproduced/              what you compute (created by the scripts)
+├── literature/                  the survey, and values that other papers print
+├── third_party/FILES.txt        addresses, versions and hashes of the code of other authors
+├── docs/                        experiments, reproducibility, architecture, extending, troubleshooting, plan
+└── assets/diagrams/             the diagrams, with their source
+```
+
+| Looking for | Go to |
+| --- | --- |
+| The proposed algorithm (Algorithm 1) | `src/blindbydesign/core/crossed_test.py` |
+| The rating of unlearning methods (Equations 8 to 10) | `unlearn` in `src/blindbydesign/analysis/planned.py` |
+| The adversaries | `src/blindbydesign/attacks/` |
+| Baselines: exact retraining, other evaluations, other trust models | `train_two` in `src/blindbydesign/runs/tasks.py`; `src/blindbydesign/published/` |
+| Preprocessing | `scripts/prepare_data.py`, `src/blindbydesign/core/world.py` |
+| Parameters | `configs/` |
+| Metrics | `core/crossed_test.py` (trace, success, intervals), `attacks/partner_search.py` (AUC), `analysis/planned.py` (MCC) |
+| Tables and plots | `scripts/reproduce.py`, `scripts/make_figures.py` |
+| Values of the paper | `results/reference/` |
+
+**What the paper promises** in its section "Open Science" (Appendix A), and where it is:
+
+| Promise | Place |
+| --- | --- |
+| trust model, training, crossed test, four adversaries, five unlearning methods with their control | `src/blindbydesign/` |
+| runs of the three published evaluations | `src/blindbydesign/published/` |
+| the two Bitcoin graphs; scripts that download code and data of other authors at the versions used | `data/`; `scripts/fetch_third_party.py`, `third_party/FILES.txt` |
+| the plan with its dated changes | `docs/PLAN.md` |
+| the survey with the table or figure behind each entry | `literature/survey.json` |
+| the scores that every model gives to the audited edges and candidates | `results/scores/` |
+| the original model and the five retrains of the first splits | `results/scores/models/` (splits 0 and 1 of both graphs) |
+| the known-answer tests | `tests/known_answers/` |
+| the commands that train the remaining models | [Section 8](#8-from-scratch) |
+
+## 5. Installation, data and configuration
+
+### Installation
+
+`make setup` creates `.venv` with Python 3.10 and installs the packages. For another Python use `make setup BASE=python3.12`. By hand:
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -c constraints.txt
+python scripts/smoke_test.py
+```
+
+`requirements.txt` pins the packages that we use (among them PyTorch 2.4.0 without GPU libraries, NumPy 1.26.4 and SciPy 1.15.3), and `constraints.txt` pins everything that they need. The `make` targets use `.venv` if it exists, and otherwise the Python of your active environment.
+
+<details>
+<summary>In a container</summary>
+
+```bash
+docker build -t blindbydesign .
+docker run --rm --network none blindbydesign                       # level 1, without internet access
+docker run --rm --network none blindbydesign make reproduce-all    # all numbers, tables and plots
+```
+
+The image starts from Python 3.10 on Debian 12. We had no container engine to build it. Instead, we ran the steps of the `Dockerfile` one by one inside its base image, and they passed.
+
+</details>
+
+### Data
+
+Both graphs are in `data/graphs/`: BitcoinOTC (5,881 nodes, 35,592 edges, 10% distrust) and BitcoinAlpha (3,783 nodes, 24,186 edges, 6% distrust). They come from the Stanford Network Analysis Project. `python scripts/prepare_data.py` checks them, and with `--download` it makes them again from the original files. The [data card](data/README.md) has the
+source, statistics, licence terms, preprocessing and splits.
+
+The published evaluations need code and data of other authors. We do not redistribute them, because two of the repositories have no licence. `python scripts/fetch_third_party.py` downloads them at the versions that we used and checks every file against its hash. Levels 1 to 3 do not need them.
+
+### Configuration
+
+All parameters are in `configs/`. The most important ones:
+
+| Parameter | Value in the paper | Meaning | Place |
+| --- | --- | --- | --- |
+| `groups` | 5 | models per split | `configs/design.yaml` |
+| `kinds.N.splits` | 96 | random splits of the main analysis; the other kinds have 16 to 96 | `configs/design.yaml` |
+| `permutations` | 10,000 | draws of the permutation test | `configs/design.yaml` |
+| `kinds.*.weight`, `withhold`, `rounds`, `class_weights` | 3, 10, 30; 0.25; 150; false | dose, withheld edges, longer training, no class weights | `configs/design.yaml` |
+| `adversaries.candidates` | 600 | other nodes among which partners are ranked | `configs/design.yaml` |
+| `seeds.*` | see file | random groups, withheld edges, feature draws, starting weights | `configs/design.yaml` |
+| `training.rounds`, `clients`, `steps_per_prefix` | 50, 4, 2 | federated training | `configs/model.yaml` |
+| `training.learning_rate`, `weight_decay` | 0.005, 0.00001 | Adam | `configs/model.yaml` |
+| `network.layers` | 32, 64, 32 | width of the message-passing layers | `configs/model.yaml` |
+| `defaults.*`, `settings.*` | see file | unlearning methods: 24 settings | `configs/unlearning.yaml` |
+| `selection_splits` | 24 to 29 | splits that choose the setting of a method by utility | `configs/unlearning.yaml` |
+| `gnndelete`, `idea`, `lethe` | see file | published evaluations: splits, share of deleted edges, epochs | `configs/published.yaml` |
+| significance level | 5% | two-sided, Holm's correction within each family | `src/blindbydesign/analysis/` |
+
+For an experiment with other parameters, copy the folder and name the copy. Every command then reads it:
+
+```bash
+cp -r configs my_configs                      # edit my_configs/model.yaml
+BBD_CONFIGS=$PWD/my_configs python scripts/quick_experiment.py --output runs/mine
+```
+
+## 6. Reproducing every result
+
+### Three levels
+
+| Level | Command | What it shows | Time |
+| --- | --- | --- | --- |
+| 1 Quick | `make quick` | the installation works; the main table agrees | 1 minute |
+| 2 Main | `make reproduce-main` | the central claims: Tables 2 to 4, Figures 1 to 3, Section 6.4, and the two main traces computed by 30 lines of NumPy that import none of our code | 2 minutes |
+| 3 Full | `make full` | all numbers, tables and plots, all known-answer tests, and eleven models trained from scratch | 20 minutes |
+
+Other useful targets: `make reproduce-ablations` (Tables 6 to 9, Figures 2 and 4), `make reproduce-all` (all numbers, 1 to 2 min), `make generate-tables`, `make generate-figures`, `make verify-results`, `make test`. Each is a thin layer over a script in `scripts/`. An interrupted `python scripts/reproduce.py` continues with `--resume`.
+
+### Matrix: from the paper to the command
+
+Every command begins with `python scripts/reproduce.py`. It computes only what the place needs, writes to `results/reproduced/`, and compares each number with the paper. The number must agree **exactly**, because nothing is random in this step. Parameters are files in `configs/`. Tables appear in `results/reproduced/tables/` as Markdown and CSV, plots in `results/reproduced/figures/` as PDF and PNG, and single numbers in `results/reproduced/numbers.json`.
+
+| Place in the paper | Claim | Argument | Parameters | Output | Time (8 cores) |
+| --- | --- | --- | --- | --- | --- |
+| **Main results** | | | | | |
+| Table 4, Section 6.2 | Models keep a trace of distrust edges: 54.7 and 159.4 mnat, again in the second set (63.9 and 83.5) | `"Table 4"` | `design`, kinds N, H, U | `table_4` | 40 s |
+| Table 4, Section 6.3 | In the first set of nodes, only adversaries who know all edges succeed on both graphs (0.512 to 0.522) | `"Table 4" "Section 6.3"` | `design`, adversaries | `table_4` | 40 s |
+| Figure 3, Section 6.4 | No method matches exact retraining; the usual attack prefers fine-tuning, which leaves most of the trace | `"Figure 3" "Section 6.4"` | `unlearning` | `figure_3` | 45 s |
+| Figure 1 | Fine-tuning looks like a success, yet 43.3 of 56.3 mnat are left | `"Figure 1"` | `unlearning` | numbers | 40 s |
+| **Other methods and evaluations** | | | | | |
+| Table 2, Section 3.1 | The usual link attack is blind on three published trust models, and IDEA's own link stealing is blind for nodes that lose all their edges (score change 0) | `"Table 2"` | `published` | `table_2` | 10 s |
+| Table 3, Section 6.1 | In three published evaluations, forgetting nothing and exact retraining differ by at most 1.7 points of AUC | `"Table 3"` | `published` | `table_3` | 10 s |
+| Table 5, Section 3.2 | 11 of 15 papers use such attacks as evidence; 5 of them do not report both reference values | `"Table 5"` | `survey.json` | `table_5` | 5 s |
+| Table 7 | What each method keeps, removes and leaves | `"Table 7"` | `unlearning` | `table_7` | 40 s |
+| **Ablations, robustness, sensitivity** | | | | | |
+| Table 6 | The trace on distrust edges stays significant under other statistics and other training | `"Table 6"` | `design`, kinds U, L | `table_6` | 10 s |
+| Figure 2 | Trace and success grow with the weight of the edges in the loss | `"Figure 2"` | `design`, kinds D3, D10, D30 | `figure_2` | 40 s |
+| Figure 4 | A few nodes carry most of the trace | `"Figure 4"` | `design`, kind N | `figure_4` | 30 s |
+| Table 8 | Adversaries with other inputs and scores, and after unlearning | `"Table 8"` | `design`, `unlearning` | `table_8` | 45 s |
+| Table 9 | All 24 settings of the methods | `"Table 9"` | `unlearning`, settings | `table_9` | 40 s |
+| Appendix G | Withheld edges, single nodes, low false-positive rate, small requests, 150 rounds | `"Appendix G"` | `design` | numbers | 1 min |
+| **Statistics, cost, theory** | | | | | |
+| Section 5, Appendix G | Permutation and t tests lead to the same decision in all ten planned tests | none | `design` | `two_tests.md` | 1 to 2 min |
+| Section 8 | One model takes 288 and 201 seconds; 4 to 11 splits suffice for distrust edges | `"Section 8"` | | numbers | 10 s |
+| Theorems 3.3 and 4.2, Propositions 3.2, 4.1, D.1 | The statements hold in examples and complete enumerations; the error rate of the test | see below | | on the screen | 1 min |
+
+*Kinds* are the kinds of training: N is the main analysis, H withholds a quarter of the edges, U has no class weights, L trains 150 rounds, and D3, D10 and D30 weigh the edges of the audited nodes 3, 10 and 30 times in the loss. For a plot, the command compares every plotted value, and writes the values as CSV next to the plot. Figure 1 is a drawing, so only
+its numbers are computed.
+
+The tests in the last row have commands of their own. `python tests/known_answers/check_level.py 7` repeats the 100,000 simulated data sets of the paper and takes ten minutes:
+
+```bash
+python tests/known_answers/check_theorem.py real      # Theorem 4.2, Propositions 4.1 and D.1
+python tests/known_answers/check_blind.py             # Proposition 3.2 and Theorem 3.3
+python tests/known_answers/check_level.py 7 500       # the error rate in 500 simulated data sets
+```
+
+Any other section works as well, for example `python scripts/reproduce.py "Section 6.2"`; `--list` shows all places. The paper studies no scalability beyond the cost in Section 8. [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) describes each experiment: purpose, inputs, runs behind it, expected values, and how to read them.
+
+### Look at the results
+
+```bash
+python scripts/show.py                                # all places that have numbers
+python scripts/show.py "Table 4" --from reproduced    # your numbers, in the layout of the paper
+python scripts/show.py "Table 4"                      # the numbers of the paper
+python scripts/show.py "Section 6.2"                  # the numbers in the text, in their order
+python scripts/show.py otcTraceDis                    # one number by its name
+python scripts/make_figures.py                        # draw the plots again; --latex uses the fonts of the paper
+```
+
+`results/reproduced/report.md` summarizes the comparison. In a table, `^` stands for the color that means *above*, `v` for *below*, `~` for *changed* and `*` for bold.
+
+## 7. Results
+
+The tables and plots in this section show **results of the paper**. Each one can be recomputed from the **archived scores** with the command below it. [Section 9](#9-what-is-verified-and-what-is-not) lists what was also **trained again**.
 
 ### Models keep a trace of distrust edges
 
@@ -135,11 +381,11 @@ Every number below comes from the stored scores, and `show.py` prints it with it
 | Trust edges | **10.3±2.5** | 0.1±4.4 | **17.9±4.6** | -4.1±7.4 |
 | Distrust edges | **54.7±8.6** | **63.9±18.0** | **159.4±23.0** | **83.5±38.4** |
 
-Bold: significant at 5% after Holm's correction. ±: 95% interval. The second set has other audited nodes that no earlier run had read. It confirms the trace on distrust edges only. Source: `python show.py "Table 4"`.
+Bold: significant at 5% after Holm's correction. ±: 95% interval. The second set has other audited nodes, which no earlier run had read. It confirms the trace on distrust edges only, so this is the claim of the paper. Source: `reproduce.py "Table 4"`.
 
-![Two scatter plots, one per graph, with the trace of each node on its distrust edges against the number of these edges. A few nodes have a very large trace.](docs/results-nodes.png)
+![Two scatter plots, one per graph, with the trace of each node on its distrust edges against the number of these edges. A few nodes have a very large trace.](results/reference/figures/figure_4_nodes.png)
 
-*A few nodes carry most of the trace on distrust edges, whatever the number of these edges. One marker is one audited node, and a filled marker is significant for this node. The vertical axis is linear between -10 and 10 and logarithmic outside. Source: Figure 4, `make_fig_users.py`.*
+*Figure 4 of the paper. A few nodes carry most of the trace on distrust edges, whatever the number of these edges. One marker is one audited node (mean over 96 splits). Filled: p < 0.05 for this node after Holm's correction. The vertical axis is linear between -10 and 10 and logarithmic outside. Source: `reproduce.py "Figure 4"`.*
 
 ### Mostly adversaries who know all edges can read it
 
@@ -152,22 +398,21 @@ Bold: significant at 5% after Holm's correction. ±: 95% interval. The second se
 | Stranger finds distrust partners | 0.502±0.004 | 0.496±0.009 | **0.516±0.007** | 0.514±0.014 |
 | Acquaintance finds distrust partners | 0.504±0.004 | 0.498±0.010 | 0.509±0.009 | 0.504±0.018 |
 
-On BitcoinAlpha, the stranger has the same success with a node that never existed. So this attack shows who had a distrust edge with some deleted node, but not with which one. Source: `python show.py "Table 4"`.
+On BitcoinAlpha, the stranger has the same success with a node that never existed. So this attack shows who had a distrust edge with some deleted node, but not with which one. In the second set, no adversary succeeds significantly. Source: `reproduce.py "Table 4"`.
 
-![Seven panels over the weight of the audited edges in the loss. The trace rises with the weight, and so does the success of the observer and the insider. The stranger and the acquaintance stay close to chance.](docs/results-adversaries.png)
+![Seven panels over the weight of the audited edges in the loss. The trace rises with the weight, and so does the success of the observer and the insider. The stranger and the acquaintance stay close to chance.](results/reference/figures/figure_2_adversaries.png)
 
-*If the audited edges count more in the loss, the trace grows, and the success of the observer and the insider grows with it. Filled: the 95% interval excludes chance (trace: 0). Source: Figure 2, `make_fig_dose.py`.*
+*Figure 2 of the paper. If the audited edges count more in the loss, the trace grows, and the success of the observer and the insider grows with it. Bars: 95% intervals. Filled: the interval excludes chance (trace: 0). 24 splits, and for the success at weight 1 all splits of Table 4. Source: `reproduce.py "Figure 2"`.*
 
 ### No unlearning method matches exact retraining
 
-![For each graph, a row per method with its utility, the AUC of the usual link attack, the trace that is left, and the success of the observer and the insider. No method has all values at those of exact retraining.](docs/results-unlearning.png)
+![For each graph, a row per method with its utility, the AUC of the usual link attack, the trace that is left, and the success of the observer and the insider. No method has all values at those of exact retraining.](results/reference/figures/figure_3_unlearning.png)
 
-*Exact retraining (diamonds) leaves a trace near zero. Orange: something is left. Blue: the method goes too far. By the usual link attack (bold), fine-tuning is the best of the five methods, although it leaves most of its trace on distrust edges. Bars: 95% intervals. Source: Figure 3, `make_fig_left.py`; `python show.py "Table 7"` prints the traces.*
+*Figure 3 of the paper. Exact retraining (diamonds) leaves a trace near zero. Orange: something is left. Blue: the method goes too far. By the usual link attack (bold), fine-tuning is the best of the five methods, although it leaves most of its trace on distrust edges. Bars: 95% intervals, 24 splits. Source: `reproduce.py "Figure 3"`; Table 7 has the numbers.*
 
 ### The usual attacks can show a success that is none
 
-- **Blind attacks.** On three published trust models, the usual link attack ranks the candidates in the same order for every deleted node (`python show.py "Table 2"`).
-- **Little range.** In three published evaluations, a model that forgot nothing and a model retrained without the deleted edges differ by at most 1.7 points of AUC (`python show.py "Table 3"`):
+On three published trust models, the usual link attack ranks the candidates in the same order for every deleted node (Table 2). In three published evaluations, a model that forgot nothing and a model retrained without the deleted edges differ by at most 1.7 points of AUC (Table 3):
 
 | Evaluation | Data | Original model | Exact retrain |
 | --- | --- | --- | --- |
@@ -179,429 +424,98 @@ On BitcoinAlpha, the stranger has the same success with a node that never existe
 | Lethe, AUC of link stealing | Photo, easy | 0.913 | 0.913 |
 | | Photo, hard | 0.645 | 0.649 |
 
-### What the results do not show
+### Robustness and settings
 
-- We study one architecture on two small graphs from the same kind of platform. Results may differ on larger graphs and with features that identify a node.
-- Finding no trace does not prove a deletion. A smaller trace than the minimum detectable effect stays hidden.
-- The unlearning methods are rated on the first set of nodes only.
-
-## 5. Check the paper step by step
-
-Steps 3 and 4 use the folder `mine/` of step 2. All other steps are independent of each other. The times are for a machine with at least eight cores.
-
-### Step 1: are all files complete? (10 seconds)
-
-```bash
-sha256sum --quiet -c SHA256SUMS     # prints nothing if every file is complete
-```
-
-### Step 2: compute every number again (2 to 3 minutes)
-
-```bash
-python reproduce.py --keep mine
-```
-
-The script starts from the stored scores in `out/`, runs the whole analysis in a temporary folder, and compares each number with the one that the paper uses (`expected/numbers.json`). It changes nothing in `out/` or `expected/`. With `--keep mine`, it stores your results in `mine/`.
-
-It compares 4,180 numbers, which is more than the paper prints. The value `??` marks a number that does not exist for a result, for example a minimum detectable effect that was not computed. 340 numbers have this value, and the paper uses none of them.
-
-### Step 3: compare your results with the PDF
-
-```bash
-python show.py                                        # lists the tables, figures and sections
-python show.py "Table 3" --from mine                  # a table, with the rows in the order of the paper
-python show.py "Section 6.2" --from mine              # the numbers in the text, in their order
-python show.py "Figure 1" --from mine                 # the values in a figure
-python show.py otcTraceDis                            # one number by its name
-```
-
-In a table, `^` stands for the color that means *above*, `v` for *below* and `~` for *changed*. Without `--from mine`, the script prints the values of the paper.
-
-In the names of the numbers, `otc` is BitcoinOTC and `alp` is BitcoinAlpha, `Dis` means distrust edges, `Ci` at the end means the 95% interval, and `Mde` at the end the minimum detectable effect. `code/analysis/write_macros.py` computes the value of every name.
-
-### Step 4: draw the plots (1 minute, needs LaTeX)
-
-```bash
-python code/analysis/make_fig_dose.py  mine/results mine/figure2.pdf     # Figure 2
-python code/analysis/make_fig_left.py  mine/results mine/figure3.pdf     # Figure 3
-python code/analysis/make_fig_users.py mine/results mine/figure4.pdf     # Figure 4
-```
-
-The same plots are in [Section 4](#4-results). Figure 1 is a drawing, and `python show.py "Figure 1"` prints the values in it.
-
-### Step 5: check the main result without our analysis code (10 seconds)
-
-```bash
-python code/analysis/export_scores.py bitcoinotc scores    # the scores as plain files; also: bitcoinalpha
-python independent_check.py scores
-```
-
-`independent_check.py` needs only NumPy and imports none of our code. It computes the trace on trust and on distrust edges and the crossed permutation test from the plain files. The output for BitcoinOTC is below, and Table 4 has the same two traces.
-
-```
-trust edges: trace 10.3 +- 2.5 mnat, p = 0.0005, 247 nodes
-distrust edges: trace 54.7 +- 8.6 mnat, p = 0.0005, 120 nodes
-```
-
-For BitcoinAlpha, the traces are 17.9 and 159.4 mnat. The p-value is the smallest one that this script can give, because it draws fewer permutations than the paper. The first lines of `export_scores.py` describe the plain files, so you can also write your own check.
-
-### Step 6: run the known-answer tests (about 10 minutes)
-
-```bash
-python reproduce.py --tests         # step 2 again, and then the 37 tests; every test must say "passed"
-```
-
-The tests put known traces into made-up data and check that the analysis returns them. They also compare our faster code with the original training loop, and check the theorems on small cases. You can run a single test, too:
-
-```bash
-# Theorem 4.2 and Propositions 4.1 and D.1 (20 seconds)
-python code/tests/check_theorem.py real
-# why the influence update uses the Gauss-Newton matrix, Appendix F (one split, about 6 minutes)
-python code/tests/check_hessian.py bitcoinalpha 1
-```
-
-### Step 7: from the graph to the scores (3 to 5 minutes)
-
-```bash
-python code/tests/check_stored_models.py bitcoinalpha   # the stored models give the stored scores
-python code/retrain.py bitcoinalpha 0 0                 # trains one model again and compares it
-```
-
-On our machines, the second command ends with "the same as the stored model, bit by bit". Another processor or library version can give small differences ([Section 11](#11-what-repeats-exactly)).
-
-### Step 8: the code and data of other authors (5 minutes, needs the internet)
-
-```bash
-python fetch.py                                         # downloads 32 files and compares their hashes
-python code/tests/check_evaluations.py                  # our versions against the authors' code
-python base/data/from_snap.py                           # the two graphs against the original downloads
-PANEL_OUT=$PWD/new python code/cases/evaluations.py idea Cora 0     # one split of IDEA's evaluation
-```
-
-The last command also downloads the Cora graph into `data/`.
-
-## 6. Run the experiments
-
-![Data flow: make_queue.py lists the runs, pool.py executes them and writes scores to out. From the stored scores, reproduce.py computes all numbers, compares them with expected and writes mine, and show.py prints them.](docs/files.png)
-
-*Top row: the runs, which need many hours. Orange: the way from the stored scores to the numbers of the paper, which needs three minutes.*
-
-Every run is one empty file in `queue/`, and its name says what the run is. Workers take the files one by one and write the scores into the folder that `PANEL_OUT` names. **Always set `PANEL_OUT` first.** Without it, the runs write into `out/`, where the stored scores are.
-
-### A small version first (6 minutes on 20 cores)
-
-This trains the 20 models of four splits on BitcoinAlpha and tests them for a trace. Use as many workers as you have free cores.
-
-```bash
-export PANEL_OUT=$PWD/new
-mkdir -p queue
-for split in 2 3 4 5; do for group in 0 1 2 3 4; do
-  touch queue/020__train__bitcoinalpha__N__${split}__${group}
-done; done
-python code/pool.py 20 1                              # 20 workers, stop after one minute without work
-python code/analysis/analyze.py bitcoinalpha trace    # the crossed test on all complete splits
-python -c "
-import json
-t = json.load(open('new/results/bitcoinalpha_trace.json'))
-for kind, r in t['trained'].items():
-    print(f\"{kind:9s} {1000 * r['estimate']:6.1f} mnat, p = {r['p']:.4f}, {r['splits']} splits\")"
-```
-
-It prints:
-
-```
-all         17.8 mnat, p = 0.0075, 4 splits
-trust       19.8 mnat, p = 0.0743, 4 splits
-distrust   121.1 mnat, p = 0.0241, 4 splits
-```
-
-Four splits already show a trace, with larger p-values than the 96 splits of the paper. On our machines, the scores of these 20 models are equal to the stored ones.
-
-### All experiments (44 hours on 32 cores)
-
-All 24,783 runs took 1,395 core-hours on our machines.
-
-```bash
-export PANEL_OUT=$PWD/new
-python fetch.py                                        # code and data of other authors
-python code/analysis/make_queue.py                     # the first 23,487 runs
-python code/pool.py 32 45                              # 32 workers, stop after 45 minutes without work
-python code/analysis/select_settings.py bitcoinotc     # picks the setting of every method by utility
-python code/analysis/select_settings.py bitcoinalpha
-python code/analysis/make_queue.py --rest              # the last 1,296 runs, on the settings picked
-python code/pool.py 32 45
-```
-
-Then run the analysis. `reproduce.py` has the full list of these commands (`SECTIONS` and `MORE`), and each one writes a file into `new/results/`:
-
-```bash
-python code/analysis/analyze.py bitcoinotc trace attacks ratings dose    # the planned analysis
-python code/analysis/more.py bitcoinotc exact_left chosen search         # the later additions
-```
-
-### Some of the experiments
-
-Write the files for the runs that you want into `queue/`, or fill the queue with `make_queue.py` and delete the others. A file name has the form `<priority>__<task>__<arguments>`, and workers take the smallest priority first. `<graph>` is `bitcoinotc` or `bitcoinalpha`, splits count from 0 and groups from 0 to 4.
-
-| Task and arguments | What it does | Runs in the paper |
+| Trace on distrust edges, mnat per edge | BitcoinOTC | BitcoinAlpha |
 | --- | --- | --- |
-| `train__<graph>__<kind>__<split>__<group>` | trains one model without the edges of a group. Group 9 is the original model. `<kind>` is `N` for the main analysis, and [Section 10](#10-files-and-formats) lists the others | 3,616 |
-| `train_two__<graph>__<split>__<group>` | trains one model without two groups, to measure exact retraining | 960 |
-| `attack__<graph>__<kind>__<split>` | stranger and acquaintance search for trust partners | 240 |
-| `search__...`, `search_direction__...` | the same for distrust partners | 688 |
-| `rating__<graph>__<kind>__<split>` and the other tasks that begin with `rating_` | the observer, on retrained, original and unlearned models | 1,632 |
-| `current__...`, `current_control__...`, `search_current__...` | all adversaries on the exact current graph, and its control | 672 |
-| `unlearn__<graph>__<split>__<group>__<method>` | a method unlearns a group from the original model | 1,440 |
-| `unlearn_other__<graph>__<split>__<group>__<method>` | the same method on a model that never saw the group. *Kept* and *left* need it | 1,440 |
-| `tuned__<graph>__<split>__<group>__<setting>` | the methods in the other settings, and small requests | 12,480 |
-| `leak__...` | stranger and acquaintance on the models after unlearning | 432 |
-| `link__...`, `link_control__...`, `link_dose__...` | the usual link attack | 384 |
-| `central__...`, `central_rounds__...`, `central_average__...` | one client instead of four | 68 |
-| `case__<script>__<arguments>` | a script of `code/cases/`: the published evaluations and trust models | 731 |
+| Main analysis | 54.7±8.6 | 159.4±23.0 |
+| Without class centering | 55.3±8.6 | 165.3±23.1 |
+| Centered by class and degree | 53.9±8.6 | 143.5±22.3 |
+| Logits aligned per class | 52.5±8.7 | 156.8±22.2 |
+| Margin instead of the loss | 69.2±25.5 | 255.3±46.8 |
+| Without class weights (48 splits) | 87.6±18.5 | 178.0±36.3 |
+| 150 rounds instead of 50 (16 splits) | 92.6±30.8 | 235.3±87.2 |
 
-The docstrings in `code/tasks.py` describe the remaining arguments. A task that needs the result of another one waits for it. Training one model takes about 290 seconds on BitcoinOTC and 200 seconds on BitcoinAlpha. The primary test needs only the 960 models of kind `N` without a group, which took 65 core-hours.
+Every value is significant in a single test. Source: `reproduce.py "Table 6"`. Settings of an unlearning method with almost the same utility can leave very different traces (Table 9).
 
-### Watch, stop and continue
+### Limitations
+
+- We study one network on two small graphs from the same kind of platform. Results may differ on larger graphs, with features that identify a node, and for nodes with fewer than four edges.
+- A trace is no leak. It says that the model holds information, and the adversaries show who can read it.
+- Finding no trace does not prove a deletion. A trace below the minimum detectable effect stays hidden.
+- The unlearning methods are rated on the first set of nodes only.
+- The trace over all edges is a result about the first set. It does not appear again in the second one.
+
+## 8. From scratch
+
+The models behind the archived scores took 1,395 core-hours. You can repeat all runs or any part of them. Every experiment gets a folder of its own, and the archive is never overwritten.
+
+```bash
+# one archived model again, compared with the archive: 2 to 4 minutes on one core
+python scripts/retrain_model.py bitcoinalpha 0 0
+
+# all 528 models of one graph for Table 4: about one hour on 32 cores; you can stop it and continue
+python scripts/queue_runs.py --output runs/trace --matching train__bitcoinalpha__N__
+python scripts/run_queue.py --output runs/trace --workers 32
+python scripts/run_queue.py --output runs/trace --status
+
+# the crossed test on all splits that are complete
+python scripts/analyze.py bitcoinalpha trace --scores runs/trace
+```
+
+[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#all-runs) has the commands for all 24,783 runs, the runs behind each table, and how several machines share the work.
+
+## 9. What is verified, and what is not
+
+[docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) has the evidence, the environment, what repeats exactly, and how large other differences may be.
+
+| Kind of result | Where | State |
+| --- | --- | --- |
+| Results of the paper | `results/reference/` | all numbers, tables and plotted values recomputed from the archived scores: no difference |
+| Archived scores of our runs | `results/scores/` | the 24 archived models give their archived scores |
+| Trained again for this release | | one complete split of BitcoinAlpha (154 runs of all kinds), ten more models, and one split each of four published models or evaluations. Almost everything is identical bit by bit; [the exceptions](docs/REPRODUCIBILITY.md#what-we-verified-for-this-release) |
+| Illustrations of reduced size | Figure B, `runs/` | not results of the paper |
+| Not verified again for this release | | the other runs (1,395 core-hours); the entries of the survey, of which only the counts are computed |
+
+**Use of AI.** As Section 5 of the paper states, an AI assistant wrote and ran the code, compiled the survey and prepared this artifact, and wrote and ran the checks.
+
+## 10. Security, privacy and ethics
+
+- **Intended use.** The artifact helps developers and evaluators to find out what an unlearning method leaves behind. It contains attacks on trained models. Use them on models and data that you may test.
+- **No system was attacked.** All models were trained by us on public data, and all deletions are simulated.
+- **People in the data.** The Bitcoin graphs contain ratings that real people gave each other under platform accounts. A distrust rating accuses somebody of bad conduct. The files have numbers and no names. Do not link them to people. The paper reports averages, and Figure 4 shows single nodes without identifiers.
+- **Risk of misreading.** A null result of the crossed test is no proof of deletion, and the archive is no certificate for any method.
+- **Execution.** All commands run as a normal user, need no network after the installation and write their results only into the repository. Levels 1 to 3 also run in a container without network. `scripts/run_published.py` executes code that other authors published. `scripts/fetch_third_party.py` checks every file against a recorded hash, but read the code or use a
+  container if you do not trust it.
+- **Review.** The repository contains no names, accounts, host names or trackers. Nothing in it contacts us.
+
+Appendix B of the paper discusses risks and benefits in full.
+
+## 11. Reuse
 
 | You want to | Do this |
 | --- | --- |
-| see the progress | `for d in queue running done failed; do echo $d $(ls $d \| wc -l); done` |
-| stop | `touch queue/STOP`. The workers finish their current run. Delete the file before you start again |
-| continue after a stop | start `pool.py` again. It puts unfinished runs back into the queue |
-| see why a run failed | read its file in `failed/`. To repeat the run, move the file back to `queue/` |
-| use several machines | let them share the folder. Start `python code/pool.py 32 45` on the first one and `python code/pool.py 32 45 600` on the others, which take no new run after 600 minutes |
+| test your own models for a trace | pass a table of fits to `crossed`; [example](docs/EXTENDING.md#the-crossed-test-on-your-own-models) |
+| rate an unlearning method of your own | `python scripts/rate_method.py noise --plugin examples/noise_method.py` ([how](docs/EXTENDING.md#an-unlearning-method-of-your-own)) |
+| use another trust graph | `python scripts/add_graph.py mygraph edges.csv` (`--remove` undoes it), then `python scripts/quick_experiment.py --graph mygraph` ([how](docs/EXTENDING.md#a-graph-of-your-own)) |
+| add a baseline, an attack, a metric or a plot | [docs/EXTENDING.md](docs/EXTENDING.md) |
+| change parameters | copy `configs/` and set `BBD_CONFIGS` ([Section 5](#configuration)) |
 
-### The published evaluations
+## 12. Troubleshooting
 
-After `python fetch.py`, each script runs one split and writes into `$PANEL_OUT/cases/`:
+Run `python scripts/smoke_test.py` first. The most frequent problems:
 
-```bash
-python code/cases/evaluations.py idea Cora 0             # IDEA: Cora, CiteSeer or PubMed
-python code/cases/evaluations.py gnndelete DBLP 0        # GNNDelete: DBLP or PubMed
-python code/cases/evaluations.py lethe Photo 0 easy      # Lethe: easy or hard
-python code/cases/trust_models.py blindness trustguard bitcoinotc    # is the attack blind here?
-```
-
-## 7. Use the code for your own work
-
-### Test your own models for a trace
-
-The crossed test needs only two tables, so it works for any model and any kind of data. `fit[s, u, m]` says how well model *m* of split *s* fits the data of node *u*, and `own[s, u]` names the model of this split that never saw *u*.
-
-```python
-import sys
-sys.path.insert(0, "code")
-import numpy as np
-from crossed5 import crossed, others_minus_own
-
-splits, nodes, models = 40, 100, 5
-rng = np.random.default_rng(0)
-# five random groups per split
-own = np.stack([rng.permutation(np.arange(nodes) % models) for _ in range(splits)])
-# put your own fits here; in this example, the model without the node fits 0.2 worse
-fit = rng.normal(size=(splits, nodes, models))
-fit -= 0.2 * (own[..., None] == np.arange(models))
-
-result = crossed(others_minus_own(fit), own)
-low, high = result["ci"]
-print(f"trace {result['estimate']:.3f}, 95% interval {low:.3f} to {high:.3f}, p = {result['p']:.4f}")
-```
-
-It prints `trace 0.217, 95% interval 0.178 to 0.255, p = 0.0001`. For the success of an adversary, pass a table of the success rates and `centre=0.5`. `class_centred` in the same file removes shifts that a model applies to all edges with one label.
-
-### Rate a new unlearning method
-
-1. Write a function in `code/unlearn.py`. It gets a `Request` and returns the new weights:
-
-   ```python
-   def noise(r: Request, scale: float = 0.05) -> dict:
-       """Example: adds random noise to every weight of the model."""
-       draw = torch.randn(len(r.base), generator=torch.Generator().manual_seed(r.seed))
-       return {"flat": r.base + scale * draw}
-   ```
-
-   `r.base` has the weights before the request, `r.users` the nodes to delete, `r.before` and `r.after` the edges and features before and after the deletion. `finetune` and `flip` are short examples that train.
-2. Add the function to `METHODS` in `code/unlearn.py` and its name to `METHODS` in `code/analysis/analyze.py`.
-3. Run it on the stored models of splits 0 and 1 and rate it (1.5 minutes for this example):
-
-   ```bash
-   export PANEL_OUT=$PWD/new
-   mkdir -p new queue && cp -r out/models new/
-   for split in 0 1; do for group in 0 1 2 3 4; do
-     touch queue/035__unlearn__bitcoinalpha__${split}__${group}__noise
-     touch queue/036__unlearn_other__bitcoinalpha__${split}__${group}__noise
-   done; done
-   python code/pool.py 4 1
-   python code/analysis/analyze.py bitcoinalpha unlearn
-   python -c "
-   import json
-   r = json.load(open('new/results/bitcoinalpha_unlearn.json'))['methods']['noise']
-   for kind in ('all', 'trust', 'distrust'):
-       kept, removed, left = (1000 * r[f'trained_{kind}'][k]['estimate'] for k in ('kept', 'removal', 'left'))
-       print(f\"{kind:9s} kept {kept:7.1f}  removed {removed:7.1f}  left {left:7.1f} mnat\")"
-   ```
-
-   Two splits only show that the method runs. The paper uses 24, and they need the models of these splits first (`train`, groups 0 to 4 and 9).
-
-### Use another graph
-
-We ran the code on the two Bitcoin graphs only. Another graph with trust and distrust edges needs four entries:
-
-| Where | What |
+| Problem | Solution |
 | --- | --- |
-| `base/data/graphs/<name>.csv` | the edges in the order of time: `source,target,rating,time` |
-| `base/data/graphs/<name>-rating.txt` | the same edges in the same order, separated by tabs: source and target, numbered from 0, then `1 0` for trust or `0 1` for distrust. `convert` in `base/data/from_snap.py` makes both files |
-| `DATASET_CFG` in `base/experiments/run_corrected.py` and `DATASETS` in `code/world.py` | the name and the number of nodes |
-| `base/audited_nodes/design_<name>.json` | the nodes to audit, in the form of the two files that are there |
+| No package `torch==2.4.0+cpu` is found | use Python 3.10, 3.11 or 3.12 on Linux with an x86-64 processor |
+| `python3.10: command not found` | `make setup BASE=python3.11` |
+| The process is killed | too little memory: add `--workers 2`, or `WORKERS=2` after any `make` target |
+| Numbers differ | check that `BBD_CONFIGS`, `BBD_OUT` and `BBD_RESULTS` are not set, and compare your packages with `constraints.txt` |
+| A run was interrupted | start the same command again; `reproduce.py` needs `--resume` |
+| `third_party/... is missing` | `python scripts/fetch_third_party.py` |
 
-## 8. What the paper promises and where it is
+[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) has more.
 
-The left column follows the section "Open Science" of the paper (Appendix A).
+## 13. Licences
 
-| The paper promises | Where it is |
-| --- | --- |
-| The code of the trust model and the training | `base/trustmodel/`; `base/fedlab/` and `base/experiments/` (original training loop); `code/fasttrain.py` (the faster version that we used); `code/central.py` (one client) |
-| The crossed test | `code/crossed5.py` |
-| The four adversaries | `code/attack.py` (stranger, acquaintance), `code/rating.py` (observer), `code/analysis/analyze.py` (insider), `code/current.py` (all four on the exact current graph) |
-| The five unlearning methods with their control | `code/unlearn.py` |
-| The runs of the three published evaluations | `code/cases/` |
-| The two Bitcoin graphs | `base/data/graphs/`; `base/data/from_snap.py` makes them from the original downloads |
-| Scripts that download the public code and data of other authors at the versions that we used | `fetch.py`, with addresses, versions and hashes in `vendor/FILES.txt` |
-| The plan with its dated changes | `PLAN.md` |
-| The survey with the table or figure behind each entry | `literature/survey.json`, made by `literature/survey.py` |
-| The scores that every model gives to the audited edges and candidates | `out/` |
-| All tables, figures and numbers computed from these scores without training | `reproduce.py`, `show.py`, `code/analysis/` |
-| The original model and the five retrains of the first splits | `out/models/` (splits 0 and 1 of both graphs) |
-| The known-answer tests | `code/tests/`, run by `python reproduce.py --tests` |
-| The commands that train the remaining models | [Section 6](#6-run-the-experiments) |
-
-TrustGuard and Guardian have no licence. Their code is therefore not in this artifact, and `fetch.py` downloads it from the repositories of the authors.
-
-## 9. Evidence for each claim
-
-`reproduce.py` runs all commands of `code/analysis/` in this table. `python show.py` prints the numbers of every table and section named here.
-
-| Claim | Code | Stored results |
-| --- | --- | --- |
-| Proposition 3.2 and Theorem 3.3 hold on random networks (Section 3.1) | `code/tests/check_blind.py` | |
-| Three published trust models are blind (Table 2) | `code/cases/trust_models.py` | `out/cases/blindness_*` |
-| The link attack in IDEA's evaluation is blind, those of GNNDelete and Lethe are not (Table 2) | `code/cases/blind_check.py` | `out/cases/blindness_*`, `out/cases/isolated_idea.json` |
-| In three published evaluations the attack result depends little on the deletion (Section 6.1, Table 3) | `code/cases/evaluations.py`, `code/cases/whole_request.py`, `code/cases/idea_method.py`, `code/analysis/cases_report.py` | `out/cases/` |
-| What the trace estimates (Proposition 4.1) and the exact test (Theorem 4.2) | `code/crossed5.py`, `code/tests/check_theorem.py`, `code/tests/check_level.py`, `code/tests/check_shift.py` | |
-| The definition of what a method leaves gives the right value for made-up methods (Section 4.6) | `code/tests/check_left.py` | |
-| A method that unlearns from a model without a node never reads an edge of that node (Section 4.6) | `code/tests/check_absent.py` | `out/models/` |
-| Traces of the audited nodes (Section 6.2, Table 4) | `code/analysis/analyze.py <graph> trace`, `independent_check.py` | `out/packed/` |
-| A few nodes carry most of the trace on distrust edges (Section 6.2, Figure 4) | `code/analysis/more.py <graph> per_user` | `out/packed/` |
-| Longer training leaves more (Section 6.2, Appendix G) | `code/analysis/more.py <graph> longer` | `out/packed/` |
-| The withheld edges by group of nodes (Section 6.2) | `code/analysis/more.py <graph> common` | `out/packed/` |
-| The search for distrust partners (Section 6.3, Table 4) | `code/tasks.py` (`search`, `search_direction`, `search_current`), `code/analysis/more.py <graph> search` | `out/search/`, `out/search_direction/`, `out/search_current/`, `out/search_control/` |
-| Success against the nodes with the largest traces, and at a low false-positive rate (Section 6.3) | `code/analysis/more.py <graph> exposed`, `low_rate` | `out/packed/`, `out/rating/`, `out/search/` |
-| What each adversary learns (Section 6.3, Figure 2) | `code/attack.py`, `code/rating.py`, `code/analysis/analyze.py <graph> attacks`, `ratings`, `dose` | `out/attack/`, `out/rating/`, `out/packed/` |
-| The observer does not know the labels, so its logits are not centered. The planned version centered them (Appendix F, Table 8, point 28 of `PLAN.md`) | the same commands. `calibrated` and `observer` in the results are the version of the paper, `calibrated_centred` and `observer_centred` the planned one; `code/tests/check_theorem.py` has the theorem for the observer | `out/packed/`, `out/rating/` |
-| The same adversaries on the exact current graph and on that of another group (Section 6.3, Table 8) | `code/current.py`, `code/analysis/analyze.py <graph> current`, `current_control` | `out/current/`, `out/current_control/` |
-| The trace of the second set of nodes (Section 6.2, Table 4) | `code/analysis/analyze.py <graph> newusers` | `out/packed/<graph>-new_N.npz`, `out/rating/<graph>-new/` |
-| What exact retraining leaves, measured with models that lack two groups (Section 4.6, Proposition D.1, Figure 3) | `code/tasks.py` (`train_two`, `rating_two`), `code/analysis/more.py <graph> exact_left`, `code/tests/check_theorem.py` | `out/packed/<graph>_two*.npz`, `out/rating/<graph>/two/` |
-| No method matches exact retraining: the comparisons and the decision rule (Section 6.4, Appendix F; the rule is point 25 of `PLAN.md`) | `code/analysis/more.py <graph> exact_left`, `code/analysis/exact_rule.py` | `out/packed/` |
-| What the unlearning methods remove, keep and leave (Section 6.4, Figure 3, Table 7) | `code/unlearn.py`, `code/analysis/select_settings.py`, `code/analysis/more.py <graph> chosen`, `stops` | `out/packed/` |
-| All settings of the methods and requests of one and five nodes (Appendix G, Table 9) | `code/analysis/more.py <graph> settings`, `small` | results only, `out/packed/*_more_*.json` |
-| The adversaries on released models, and what exact retraining gives on the same splits (Section 6.4, Table 8) | `code/analysis/more.py <graph> chosen`, `exact`, `reverse` | `out/leak_selected/`, `out/search_leak_selected/`, `out/rating/`, `out/packed/` |
-| Paired comparisons of the methods, with each other and with exact retraining (Section 6.4, Appendix G) | `code/analysis/more.py <graph> compare` | `out/link_selected/`, `out/search_leak_selected/`, `out/packed/` |
-| The $t$ intervals of the permutation tests, and the decisions that change with the other test (Table 8, Appendix G) | `code/analysis/two_tests.py` | `expected/two_tests.md` |
-| The usual link attack (Sections 6.1 and 6.4, Table 3, Figure 3, Appendix G) | `code/linkattack.py`, `code/analysis/analyze.py <graph> link` | `out/link/`, `out/link_control/` |
-| One client instead of four, also with averaged weights and with fewer rounds (Appendix F). The paper prints no numbers for the last two. They are in `expected/numbers.json`, in the names that contain `AvgTenRounds`, `AvgHalf` (means over the last 10 and 25 of 50 rounds), `CentralFive`, `CentralNine` and `CentralTwenty` (rounds) | `code/central.py`, `code/analysis/analyze.py <graph> central`, `code/analysis/more.py <graph> average` | `out/central/`, `out/central_rounds/`, `out/central_average/` |
-| Survey (Table 5) | `literature/survey.py` | `literature/survey.json` |
-| Robustness (Table 6) | `code/analysis/analyze.py <graph> trace` | `out/packed/` |
-| The exact Hessian has negative eigenvalues, so the influence update uses the Gauss-Newton matrix (Appendix F) | `code/tests/check_hessian.py <graph>` (splits 0 and 1) | `out/models/` |
-
-`code/analysis/write_macros.py` turns the results into the numbers of the paper. It also makes two of Holm's corrections itself, because `more.py` gives only the p-values of the single tests there (point 29 of `PLAN.md`). One is over the 12 comparisons of the search for distrust partners with exact retraining, the other over the six results per graph of the observer who may reverse the ranking (both in Appendix G).
-
-To run a single command of `code/analysis/`, use a copy of the stored scores, because the command writes into the folder `results/` next to them:
-
-```bash
-cp -r out copy && mkdir -p copy/results
-PANEL_OUT=$PWD/copy python code/analysis/analyze.py bitcoinotc trace     # writes copy/results/bitcoinotc_trace.json
-```
-
-## 10. Files and formats
-
-### What is where
-
-| Folder or file | Contents |
-| --- | --- |
-| `reproduce.py`, `show.py`, `independent_check.py`, `fetch.py` | the scripts of [Section 5](#5-check-the-paper-step-by-step) |
-| `code/` | the experiments: the crossed test (`crossed5.py`), training (`fasttrain.py`, `retrain.py`), unlearning (`unlearn.py`), the adversaries (`attack.py`, `rating.py`, `current.py`), the usual link attack (`linkattack.py`), centralized training (`central.py`), the list of all tasks (`tasks.py`) and the workers that run them (`pool.py`) |
-| `code/cases/` | the three published evaluations (`evaluations.py`, `whole_request.py`, IDEA's own method `idea_method.py`), and the blindness of three published trust models (`trust_models.py`) and of these evaluations (`blind_check.py`) |
-| `code/analysis/` | from scores to numbers, tables and plots. `analyze.py` has the planned analysis, `more.py` the later additions |
-| `code/tests/` | known-answer tests; each file says in its first lines what it compares |
-| `base/` | the trust model and its original training loop, the two graphs, and the list of the audited nodes (`audited_nodes/`) |
-| `out/` | the stored scores, see below |
-| `expected/` | the numbers of the paper (`numbers.json`), the names of the numbers in each table, figure and section (`places.json`), and the permutation test and the $t$ test side by side for every test of the tables (`two_tests.md`) |
-| `docs/` | the diagrams and plots of this manual. The four diagrams are there as SVG, too |
-| `literature/` | what other papers report: the survey, Table 3 of the Lethe paper as data (`lethe_table3.py`), and the scores that other authors print, with their source (`printed_scores.json`) |
-| `PLAN.md` | the plan, with every later change, its date and its reason. The time zone is left out because of the double-blind review. The entries keep the words, the file names and the table numbers of their time. Where the plan says `vendor/COMMITS.txt`, see `vendor/FILES.txt` |
-
-### Format of the stored files
-
-The scores are NumPy archives. Open one with `numpy.load(file)`. Each split has five retrained models with the numbers 0 to 4: model *m* was trained without the edges of group *m*. Number 9 is the original model, which was trained on all nodes.
-
-| Folder | One file | Main arrays |
-| --- | --- | --- |
-| `out/packed/` | up to 36 splits of one kind of model; `part2` and `part3` have the next ones | `logits` (splits, models, edges): the trust logit of each edge; `rows`: the number of each edge in the graph; `splits`, `groups` |
-| `out/models/` | one model | `flat`: all weights; `logits` (2, edges): on the input of the last training step and on the full graph |
-| `out/attack/`, `out/search/` | one split; the search for trust partners and for distrust partners | `none_logit` (stranger) and `half_logit` (acquaintance), shape (nodes, 6, 5). Row 0 has the plain AUC of each model. Entry (1 + *a*, *b*) is the AUC of the difference between model *a* and model *b*. Names with `placebo` belong to a node that never existed |
-| `out/rating/` | one split; the edges with hidden labels | `logits` (models, edges), `rows`, `groups` |
-| `out/leak*/`, `out/search_leak_selected/` | one split; the search on models after unlearning | the same names as in `out/attack/`, shape (nodes, 31): the original model, and then each of the six `methods` after the request of each of the five groups |
-| `out/link*/` | one split; the usual link attack | for the nodes of group *g*: `logit_g`, `pairs_g`, `degree_g`. `out/link_control/` has only `pairs` |
-| `out/current/`, `out/current_control/`, `out/search_current/`, `out/search_control/` | one split; the adversaries on the exact current graph, and on that of another group | `observer`, `insider`, `stranger_pairs`, `acquaintance_pairs` |
-| `out/central*/` | one split; one client instead of four | `one`, `four` and the names of the variants: one logit per edge |
-| `out/cases/` | one split of a published evaluation, or one check of blindness (`.json`) | names that begin with `stat_` are the scores of the evaluation |
-
-The names in `out/packed/` say which models a file holds:
-
-- `<graph>_N` has the models of the main analysis. In `D3`, `D10` and `D30`, the edges of the audited nodes have 3, 10 or 30 times the weight in the loss. `L` is training over 150 rounds, `U` is training without class weights, and `H` withholds a quarter of the edges.
-- `<graph>_<method>` has the models that unlearned from the original model, and `<graph>_other_<method>` those that unlearned from a retrain.
-- `<graph>_two` has the models that were trained without two groups, and `<graph>-new_N` the models for the second set of audited nodes.
-- `<graph>_more_settings.json` and `<graph>_more_small.json` have the results for all settings and for small requests. The models behind them are not included.
-
-Folders with `_selected` in their name have the attacks on the models of the selected settings.
-
-## 11. What repeats exactly
-
-- All numbers of the paper from the stored scores, digit by digit.
-- The stored scores from the stored models, up to rounding in single precision (`code/tests/check_stored_models.py`).
-- The models themselves. All seeds are fixed, with one exception (last point). `code/tests/check_repeat.py` runs the training, the unlearning methods and the published evaluations twice with few epochs and compares the arrays. We also trained 13 stored models with four clients again in full, seven of them on a second type of processor, and got the same weights bit by bit. The single client of Appendix F is an exception. One of its splits ran on both types of processor and gave other weights there (held-out MCC 0.194 and 0.183). A stored run of the Lethe evaluation gave the same arrays again on the same type of processor, and AUCs that differ by less than 1e-6 on the second type. With other library versions or processors the weights can differ, because sums of floating-point numbers depend on their order and the differences grow during training. The averages in the paper should then agree within their intervals.
-- One model has no fixed seed: the Guardian model of Table 2, because the training code of its authors sets none. The spread of its scores changes from run to run (13.9 in the paper, 14.5 to 15.4 in three more runs). The finding does not: the order of the candidates is the same for all deleted nodes.
-
-## 12. If something does not work
-
-| Problem | What to do |
-| --- | --- |
-| `sha256sum` names a file | This file is not complete or was changed. Download it again |
-| `pip` downloads several gigabytes of `nvidia-...` packages | Run the first `pip` command of [Section 1](#1-setup) before the second one. The GPU version works too, but nothing here uses the GPU |
-| `pip` finds no version of `torch` that fits | Use Python 3.10 |
-| `reproduce.py` reports numbers that differ | Compare your versions with `requirements.txt` |
-| `pdflatex` is not found | Only the three plots need LaTeX. All other steps work without it, and the plots are in [Section 4](#4-results) |
-| `torch-scatter` is missing | It is not needed. The code uses the replacement in `base/analysis/shim/` |
-| `fetch.py` stops | The file of the other authors was moved or changed, or there is no internet. Only step 8 and the published evaluations need these files |
-| A new run does not start | `PANEL_OUT` must be set, and `queue/` must hold the file of the run. Delete `queue/STOP` if it is there |
-| The workers do not stop | They wait for new files as many minutes as the second number of `pool.py` says |
-| `analyze.py` finds no splits | A split counts only if all its runs are complete. Look into `failed/` |
-
-## 13. Words
-
-The paper says *node*, *trust edge* and *distrust edge*. The code, the file names and the plan are older and say *user*, *trust rating* and *distrust rating* for the same things. The adversaries and some methods have other names, too:
-
-| Paper | In the code and the files | In the plan |
-| --- | --- | --- |
-| Stranger | `none_...`, `stranger` | S6 |
-| Acquaintance | `half_...`, `acquaintance` | S7 |
-| Insider | `insider` | S8 |
-| Observer | `rating`, `observer` | S9 |
-| Confidence push (the control) | `push` | bounded push |
-| Influence update | `influence` | GIF |
-
-*mnat* is a thousandth of a nat, the unit of the trace. The *paper folder* in `write_macros.py` and `two_tests.py` is a temporary folder that `reproduce.py` makes.
-
-## 14. Licences
-
-Our code is under the MIT licence (`LICENSE`). `NOTICE` lists the work of others and its terms. The graphs contain numeric identifiers only.
+Our code is under the MIT licence ([LICENSE](LICENSE)). [NOTICE](NOTICE) lists the work of others and its terms: FedLab (Apache-2.0), the deletion operator after GNNDelete (MIT), and the graphs of SNAP. TrustGuard and Guardian come without a licence, so this repository does not contain their code.

@@ -1,18 +1,14 @@
+# Python
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
+.ruff_cache/
 
-# written by the commands of the README
-/mine/
-/copy/
-/new/
-/scores/
-/queue/
-/running/
-/done/
-/failed/
+# written by the scripts
+/results/reproduced/
+/runs/
 
-# downloaded by fetch.py and by the published evaluations
-/data/
-/vendor/*
-!/vendor/FILES.txt
+# downloaded by scripts/fetch_third_party.py and by the published evaluations
+/third_party/*
+!/third_party/FILES.txt

@@ -1,0 +1,16 @@
+# The trust model and its training (Sections 2.1 and 5).
+network:
+  layers: [32, 64, 32]     # width of the three message-passing layers; the last one is also the width of features and embeddings
+  attention_heads: 16
+  state_size: 16           # of the state-space block in the temporal layer
+  top_k_ratio: 0.3         # share of time steps that the sparse attention picks
+  base_window: 3           # its fixed pattern: the last three steps
+  dropout: 0.0
+  feature_alpha: 5.0       # the features of a node are smoothed floor(alpha / (degree + 1)) times, at least once
+training:
+  snapshots: 22            # the time span is cut into so many snapshots
+  clients: 4               # consecutive periods, one client each
+  rounds: 50
+  steps_per_prefix: 2      # Adam steps on every growing prefix of a client's snapshots
+  learning_rate: 0.005
+  weight_decay: 0.00001

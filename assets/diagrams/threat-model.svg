@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 468" width="960" height="468" role="img" aria-labelledby="threat-model-title threat-model-desc" style="min-width:960px">
+<title id="threat-model-title">Threat model and trust boundary</title>
+<desc id="threat-model-desc">The operator holds the graph with all edges, the original model and the unlearning method. Released are the current graph, the random draw behind the features and the model with its weights. Four adversaries differ in what they know about the deleted node. The evaluator holds everything and can retrain.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E6E6E"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#C1500A"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0072B2"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="24" y="24" width="240" height="332" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="40" y="48" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Operator</text>
+<rect x="336" y="24" width="240" height="332" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="352" y="48" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Released</text>
+<rect x="648" y="24" width="288" height="332" rx="8" fill="#F6F6F6" stroke="#D8D8D8"/>
+<text x="664" y="48" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Adversary, after the deletion</text>
+<line x1="300" y1="12" x2="300" y2="368" stroke="#0072B2" stroke-width="1.6" stroke-dasharray="7,5"/>
+<text x="308" y="20" font-size="12" fill="#0072B2" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">trust boundary</text>
+<path d="M248,104 L352,104" fill="none" stroke="#0072B2" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+<path d="M560,104 L664,104" fill="none" stroke="#6E6E6E" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M144,140 L144,164" fill="none" stroke="#6E6E6E" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M560,200 L664,200" fill="none" stroke="#6E6E6E" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M144,236 L144,260" fill="none" stroke="#6E6E6E" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M248,296 L352,296" fill="none" stroke="#0072B2" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+<path d="M560,296 L664,296" fill="none" stroke="#6E6E6E" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="40" y="68" width="208" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="40" y="68" width="208" height="72" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="144" y="100" font-size="15" fill="#333333" font-weight="600" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Graph with all edges</text>
+<text x="144" y="118" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">holds the edges of node u</text>
+<rect x="40" y="164" width="208" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="40" y="164" width="208" height="72" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="144" y="196" font-size="15" fill="#333333" font-weight="600" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Original model</text>
+<text x="144" y="214" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">trained on all edges, not released</text>
+<rect x="40" y="260" width="208" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="40" y="260" width="208" height="72" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="144" y="292" font-size="15" fill="#333333" font-weight="600" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Unlearning method</text>
+<text x="144" y="310" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">is asked to delete u</text>
+<rect x="352" y="68" width="208" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="352" y="68" width="208" height="72" rx="6" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.2"/>
+<text x="456" y="100" font-size="15" fill="#333333" font-weight="600" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Current graph</text>
+<text x="456" y="118" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">u is there, without edges</text>
+<rect x="352" y="164" width="208" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="352" y="164" width="208" height="72" rx="6" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.2"/>
+<text x="456" y="196" font-size="15" fill="#333333" font-weight="600" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Random draw</text>
+<text x="456" y="214" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">behind the input features</text>
+<rect x="352" y="260" width="208" height="72" rx="6" fill="#FFFFFF"/>
+<rect x="352" y="260" width="208" height="72" rx="6" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.2"/>
+<text x="456" y="292" font-size="15" fill="#333333" font-weight="600" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Released model</text>
+<text x="456" y="310" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">with all its weights</text>
+<rect x="664" y="68" width="256" height="264" rx="6" fill="#FFFFFF" stroke="#8A8A8A"/>
+<text x="676" y="90" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">what it knows about u; what it wants</text>
+<rect x="676" y="110" width="6" height="32" rx="2" fill="#C1500A" opacity="0.25"/>
+<text x="692" y="122" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Stranger</text>
+<text x="692" y="138" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">that u existed; its partners</text>
+<rect x="676" y="156" width="6" height="32" rx="2" fill="#C1500A" opacity="0.5"/>
+<text x="692" y="168" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Acquaintance</text>
+<text x="692" y="184" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">half of its partners; the other partners</text>
+<rect x="676" y="202" width="6" height="32" rx="2" fill="#C1500A" opacity="0.75"/>
+<text x="692" y="214" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Observer</text>
+<text x="692" y="230" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">all edges, no labels; the distrust edges</text>
+<rect x="676" y="248" width="6" height="32" rx="2" fill="#C1500A" opacity="1.0"/>
+<text x="692" y="260" font-size="13" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Insider</text>
+<text x="692" y="276" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">all edges and labels; trained on u?</text>
+<text x="676" y="308" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">trains its own reference models on the</text>
+<text x="676" y="323" font-size="12" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">current graph, which never saw the edges</text>
+<rect x="24" y="380" width="912" height="72" rx="6" fill="#FDF2EA" stroke="#C1500A" stroke-width="1.6"/>
+<text x="40" y="404" font-size="15" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Evaluator</text>
+<text x="40" y="424" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">works before a method is used, on a graph whose edges are all known, and may retrain. So the evaluator can put the edges of u back</text>
+<text x="40" y="442" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">and measure what a model holds (the trace), and can play all four adversaries on the same models.</text>
+</svg>

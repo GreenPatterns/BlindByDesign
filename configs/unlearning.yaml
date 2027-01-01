@@ -1,0 +1,42 @@
+# The unlearning methods (Section 5 and Appendix F) and all their settings (Table 9).
+defaults:                  # the setting tried first
+  epochs: 30
+  learning_rate: 0.005
+  weight_decay: 0.00001
+  clip_norm: 10.0          # gradient ascent and confidence push
+  gnndelete:
+    epochs: 300
+    learning_rate: 0.001
+    deletion_weight: 0.5   # weight of the deletion goal against the goal of keeping the rest
+    pairs: 20000           # pairs of nodes per epoch for the second goal
+  influence:
+    iterations: 100        # of the recursion for the inverse Hessian
+
+selection_splits: [24, 25, 26, 27, 28, 29]   # the setting with the highest utility on these splits is rated on splits 0 to 23
+
+# name of the setting: [method, options that differ from the defaults]. "_plan" is the setting tried first.
+settings:
+  finetune_slow:  [finetune, {lr: 0.001}]
+  finetune_fast:  [finetune, {lr: 0.01}]
+  finetune_short: [finetune, {epochs: 10}]
+  finetune_long:  [finetune, {epochs: 100}]
+  flip_slow:  [flip, {lr: 0.001}]
+  flip_fast:  [flip, {lr: 0.01}]
+  flip_short: [flip, {epochs: 10}]
+  flip_long:  [flip, {epochs: 100}]
+  ascent_slow: [ascent, {lr: 0.001}]
+  ascent_weak: [ascent, {share: 0.1}]                            # a tenth of the ascent
+  ascent_step: [ascent, {look_first: false}]                     # stopping rule only after step 1
+  ascent_slowstep: [ascent, {lr: 0.001, look_first: false}]
+  influence_10:  [influence, {steps: 10}]
+  influence_30:  [influence, {steps: 30}]
+  influence_300: [influence, {steps: 300}]
+  gnndelete_state:     [gnndelete, {states: true}]               # loss on node states instead of predictions
+  gnndelete_statefast: [gnndelete, {states: true, lr: 0.01}]
+  gnndelete_stateid:   [gnndelete, {states: true, identity: true}]   # operators start as identity matrices
+  gnndelete_stateidkeep: [gnndelete, {states: true, identity: true, alpha: 0.1}]
+  finetune_plan:  [finetune, {}]
+  flip_plan:      [flip, {}]
+  ascent_plan:    [ascent, {}]
+  influence_plan: [influence, {}]
+  gnndelete_plan: [gnndelete, {}]

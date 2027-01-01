@@ -1,0 +1,97 @@
+graph,panel,item,value,low,high,mark
+BitcoinOTC,utility,Original model,0.449372441,,,
+BitcoinOTC,utility,Exact retraining,0.429920237,,,
+BitcoinOTC,utility,Fine-tuning,0.403932137,,,
+BitcoinOTC,utility,Label flipping,0.428464085,,,
+BitcoinOTC,utility,Gradient ascent,0.419717639,,,
+BitcoinOTC,utility,GNNDelete,0.40248565,,,
+BitcoinOTC,utility,Influence (GIF),0.442976662,,,
+BitcoinOTC,utility,Confidence push,0.188205352,,,
+BitcoinOTC,usual,Original model,0.591805728,,,
+BitcoinOTC,usual,Exact retraining,0.566624163,,,
+BitcoinOTC,usual,Fine-tuning,0.56707541,,,lowest
+BitcoinOTC,usual,Label flipping,0.604276099,,,
+BitcoinOTC,usual,Gradient ascent,0.574155517,,,
+BitcoinOTC,usual,GNNDelete,0.582284943,,,
+BitcoinOTC,usual,Influence (GIF),0.58524666,,,
+BitcoinOTC,usual,Confidence push,0.565660145,,,
+BitcoinOTC,all,Original model,9.25677017,6.61169683,11.9018435,above
+BitcoinOTC,all,Exact retraining,-0.376045232,-1.68862007,0.936529611,
+BitcoinOTC,all,Fine-tuning,5.15058951,1.95564633,8.34553268,above
+BitcoinOTC,all,Label flipping,3.99629766,0.696688344,7.29590697,above
+BitcoinOTC,all,Gradient ascent,-19.613574,-26.1670368,-13.0601111,below
+BitcoinOTC,all,GNNDelete,29.2774052,26.018646,32.5361644,above
+BitcoinOTC,all,Influence (GIF),6.39827101,3.54879707,9.24774495,above
+BitcoinOTC,all,Confidence push,-55.5308883,-60.2557707,-50.8060058,below
+BitcoinOTC,distrust,Original model,56.3346255,39.0210888,73.6481622,above
+BitcoinOTC,distrust,Exact retraining,1.27737986,-6.53924122,9.09400094,
+BitcoinOTC,distrust,Fine-tuning,43.3437185,23.7927421,62.8946949,above
+BitcoinOTC,distrust,Label flipping,12.2234016,-0.292546837,24.73935,
+BitcoinOTC,distrust,Gradient ascent,-19.1961976,-44.4300869,6.03769168,
+BitcoinOTC,distrust,GNNDelete,54.9977282,35.5822342,74.4132222,above
+BitcoinOTC,distrust,Influence (GIF),53.2326445,34.9185646,71.5467245,above
+BitcoinOTC,distrust,Confidence push,-997.713791,-1071.86165,-923.565928,below
+BitcoinOTC,observer,Original model,0.51551343,,,above
+BitcoinOTC,observer,Exact retraining,0.497642575,,,
+BitcoinOTC,observer,Fine-tuning,0.505965845,,,
+BitcoinOTC,observer,Label flipping,0.501019504,,,
+BitcoinOTC,observer,Gradient ascent,0.506305176,,,
+BitcoinOTC,observer,GNNDelete,0.510204228,,,
+BitcoinOTC,observer,Influence (GIF),0.509316789,,,
+BitcoinOTC,observer,Confidence push,0.507252813,,,
+BitcoinOTC,insider,Original model,0.513674469,,,above
+BitcoinOTC,insider,Exact retraining,0.495296591,,,
+BitcoinOTC,insider,Fine-tuning,0.515880921,,,above
+BitcoinOTC,insider,Label flipping,0.5145529,,,above
+BitcoinOTC,insider,Gradient ascent,0.485059761,,,
+BitcoinOTC,insider,GNNDelete,0.548472776,,,above
+BitcoinOTC,insider,Influence (GIF),0.507912793,,,
+BitcoinOTC,insider,Confidence push,0.436863656,,,below
+BitcoinAlpha,utility,Original model,0.298274074,,,
+BitcoinAlpha,utility,Exact retraining,0.299861927,,,
+BitcoinAlpha,utility,Fine-tuning,0.31327878,,,
+BitcoinAlpha,utility,Label flipping,0.323026367,,,
+BitcoinAlpha,utility,Gradient ascent,0.302709518,,,
+BitcoinAlpha,utility,GNNDelete,0.313397459,,,
+BitcoinAlpha,utility,Influence (GIF),0.325092179,,,
+BitcoinAlpha,utility,Confidence push,0.335411264,,,
+BitcoinAlpha,usual,Original model,0.600248165,,,
+BitcoinAlpha,usual,Exact retraining,0.581735968,,,
+BitcoinAlpha,usual,Fine-tuning,0.557642017,,,lowest
+BitcoinAlpha,usual,Label flipping,0.592130454,,,
+BitcoinAlpha,usual,Gradient ascent,0.582496942,,,
+BitcoinAlpha,usual,GNNDelete,0.617383711,,,
+BitcoinAlpha,usual,Influence (GIF),0.592411241,,,
+BitcoinAlpha,usual,Confidence push,0.585708044,,,
+BitcoinAlpha,all,Original model,18.3293888,11.9832292,24.6755485,above
+BitcoinAlpha,all,Exact retraining,1.9292868,-0.842537615,4.70111121,
+BitcoinAlpha,all,Fine-tuning,22.1687226,3.84071333,40.4967319,
+BitcoinAlpha,all,Label flipping,8.31348639,1.66117265,14.9658001,
+BitcoinAlpha,all,Gradient ascent,-41.179612,-53.9624771,-28.3967469,below
+BitcoinAlpha,all,GNNDelete,34.096786,28.5800022,39.6135699,above
+BitcoinAlpha,all,Influence (GIF),18.4178493,11.7699595,25.065739,above
+BitcoinAlpha,all,Confidence push,-42.3930137,-53.9506339,-30.8353935,below
+BitcoinAlpha,distrust,Original model,178.837177,115.73635,241.938003,above
+BitcoinAlpha,distrust,Exact retraining,14.9810248,-6.64983864,36.6118882,
+BitcoinAlpha,distrust,Fine-tuning,426.41974,294.013942,558.825539,above
+BitcoinAlpha,distrust,Label flipping,105.562737,61.9117932,149.213681,above
+BitcoinAlpha,distrust,Gradient ascent,-223.287746,-357.330105,-89.2453871,below
+BitcoinAlpha,distrust,GNNDelete,75.7631626,-14.954231,166.480556,
+BitcoinAlpha,distrust,Influence (GIF),177.785096,113.315399,242.254793,above
+BitcoinAlpha,distrust,Confidence push,-1739.38267,-1912.30195,-1566.4634,below
+BitcoinAlpha,observer,Original model,0.518381489,,,above
+BitcoinAlpha,observer,Exact retraining,0.498410621,,,
+BitcoinAlpha,observer,Fine-tuning,0.498843084,,,
+BitcoinAlpha,observer,Label flipping,0.472869253,,,
+BitcoinAlpha,observer,Gradient ascent,0.49279518,,,
+BitcoinAlpha,observer,GNNDelete,0.509812058,,,
+BitcoinAlpha,observer,Influence (GIF),0.504663186,,,
+BitcoinAlpha,observer,Confidence push,0.508094586,,,
+BitcoinAlpha,insider,Original model,0.506963315,,,
+BitcoinAlpha,insider,Exact retraining,0.498452597,,,
+BitcoinAlpha,insider,Fine-tuning,0.512681159,,,
+BitcoinAlpha,insider,Label flipping,0.539251208,,,above
+BitcoinAlpha,insider,Gradient ascent,0.435084541,,,below
+BitcoinAlpha,insider,GNNDelete,0.535024155,,,above
+BitcoinAlpha,insider,Influence (GIF),0.511926329,,,
+BitcoinAlpha,insider,Confidence push,0.426781401,,,below

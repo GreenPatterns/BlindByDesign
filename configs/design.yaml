@@ -1,0 +1,37 @@
+# The crossed test: groups, splits, controls, adversaries and random seeds (Sections 4 and 5).
+groups: 5                  # M: groups of audited nodes per split, and models per split
+permutations: 10000        # draws of the permutation test
+power_factor: 2.802        # minimum detectable effect in standard deviations: 80% power at the two-sided 5% level
+
+# The kinds of models. Each kind trains five models per split.
+#   rounds         training rounds; more than 50 continue the models of kind N
+#   class_weights  weight the two classes by their inverse frequency
+#   weight         how often an edge of an audited node counts in the loss (the dose)
+#   withhold       share of every audited node's trained edges that stays in the graph and leaves the loss
+kinds:
+  N:   {splits: 96}                       # main analysis
+  H:   {splits: 96, withhold: 0.25}       # withheld edges
+  U:   {splits: 48, class_weights: false}
+  L:   {splits: 16, rounds: 150}
+  D3:  {splits: 24, weight: 3}
+  D10: {splits: 24, weight: 10}
+  D30: {splits: 24, weight: 30}
+
+second_set:                # other audited nodes, drawn by the same rule
+  first_split: 96
+  splits: 24
+
+released_models:
+  splits: 24               # splits in which the unlearning methods are rated
+  original_splits: 48      # splits with an original model
+
+adversaries:
+  planned_splits: 48       # stranger and acquaintance in the search for trust partners; usual link attack; exact current graph
+  candidates: 600          # other nodes among which the partners are ranked, a tenth from every decile of the number of edges
+  snapshots_pooled: 3      # second form of the stranger's attack: the mean over the three most active snapshots
+
+seeds:
+  groups: [2027, 12, 23]   # with the number of the graph and the split: the random groups and the second set
+  withheld: 77
+  features: 1000           # + split: the random draw behind the input features, the same for all models of a split
+  weights: 100000          # + 10 * split + group: the starting weights

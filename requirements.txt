@@ -1,13 +1,14 @@
-# Versions used for the paper, with Python 3.10 on Linux.
-torch==2.4.0
-torch-geometric==2.6.1
+# The versions used for the paper. Install them with: pip install -r requirements.txt -c constraints.txt
+# constraints.txt pins the packages that these packages need.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.4.0+cpu              # without the GPU libraries; nothing here uses a GPU
 numpy==1.26.4
 scipy==1.15.3
-scikit-learn==1.6.1
 pandas==2.3.3
+scikit-learn==1.6.1
 networkx==3.4.2
-matplotlib==3.10.0
 einops==0.8.1
-texttable==1.7.0
-easydict==1.13
-# torch-scatter 2.1.2 is optional: base/analysis/shim holds a replacement in plain PyTorch, which reproduce.py always uses.
+PyYAML==6.0.2
+matplotlib==3.10.0
+torch-geometric==2.6.1        # only for the published evaluations
+texttable==1.7.0              # only for the code of TrustGuard and Guardian

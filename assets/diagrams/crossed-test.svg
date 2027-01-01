@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img" aria-labelledby="crossed-test-title crossed-test-desc" style="min-width:960px">
+<title id="crossed-test-title">The crossed test</title>
+<desc id="crossed-test-desc">Five models each lack one group of nodes. The trace of a node is the mean fit of the four models that trained on it minus the fit of the one that did not. Shuffling which model counts as the reference shows how large the difference becomes by chance.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E6E6E"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#C1500A"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0072B2"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="36" font-size="15" fill="#C1500A" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">1</text>
+<text x="42" y="36" font-size="15" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Train five models</text>
+<text x="344" y="36" font-size="15" fill="#C1500A" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">2</text>
+<text x="362" y="36" font-size="15" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Compare the fit</text>
+<text x="664" y="36" font-size="15" fill="#C1500A" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">3</text>
+<text x="682" y="36" font-size="15" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Shuffle the reference</text>
+<text x="188.0" y="68" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">model</text>
+<text x="116" y="86" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">1</text>
+<text x="90" y="110" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">group 1</text>
+<rect x="100" y="92" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="136" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="172" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="208" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="244" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="152" y="86" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">2</text>
+<text x="90" y="140" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">group 2</text>
+<rect x="100" y="122" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="136" y="122" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="172" y="122" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="208" y="122" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="244" y="122" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="188" y="86" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">3</text>
+<text x="90" y="170" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">group 3</text>
+<rect x="100" y="152" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="136" y="152" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="172" y="152" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="208" y="152" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="244" y="152" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="224" y="86" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">4</text>
+<text x="90" y="200" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">group 4</text>
+<rect x="100" y="182" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="136" y="182" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="172" y="182" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="208" y="182" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="244" y="182" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="260" y="86" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">5</text>
+<text x="90" y="230" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">group 5</text>
+<rect x="100" y="212" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="136" y="212" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="172" y="212" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="208" y="212" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="244" y="212" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<text x="24" y="274" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Each audited node belongs to one group,</text>
+<text x="24" y="292" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">so exactly one model never saw its edges.</text>
+<text x="344" y="68" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">a node of group 2, all its edges put back</text>
+<rect x="388" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="424" y="92" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="460" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="496" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="532" y="92" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="352" y="156" font-size="15" fill="#333333" font-weight="600" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">trace  =</text>
+<rect x="420" y="136" width="148" height="32" rx="6" fill="#EAF3FA" stroke="#0072B2"/>
+<text x="494" y="157" font-size="12.5" fill="#333333" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">mean fit of the four</text>
+<text x="400" y="200" font-size="17" fill="#333333" font-weight="600" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">−</text>
+<rect x="420" y="180" width="148" height="32" rx="6" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<text x="494" y="201" font-size="12.5" fill="#333333" font-weight="400" text-anchor="middle" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">fit of the one</text>
+<text x="344" y="256" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">Averaged over nodes and 96 splits.</text>
+<text x="344" y="274" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">An adversary gives the same table with its</text>
+<text x="344" y="292" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">success in place of the difference in fit.</text>
+<text x="730" y="80" font-size="12.5" fill="#333333" font-weight="600" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">true</text>
+<rect x="740" y="62" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="776" y="62" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="812" y="62" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="848" y="62" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="884" y="62" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="730" y="114" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">shuffle 1</text>
+<rect x="740" y="96" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="776" y="96" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="812" y="96" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="848" y="96" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="884" y="96" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="730" y="148" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">shuffle 2</text>
+<rect x="740" y="130" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<rect x="776" y="130" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="812" y="130" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="848" y="130" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="884" y="130" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="730" y="182" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">shuffle 3</text>
+<rect x="740" y="164" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="776" y="164" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="812" y="164" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="848" y="164" width="32" height="26" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<rect x="884" y="164" width="32" height="26" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<text x="730" y="212" font-size="15" fill="#5F5F5F" font-weight="400" text-anchor="end" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">…</text>
+<text x="740" y="212" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">10,000 shuffles</text>
+<text x="664" y="256" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">p = share of shuffles whose mean is at</text>
+<text x="664" y="274" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">least as far from zero as the true one.</text>
+<text x="664" y="292" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">The scores may have any distribution.</text>
+<line x1="324" y1="24" x2="324" y2="296" stroke="#D8D8D8"/>
+<line x1="644" y1="24" x2="644" y2="296" stroke="#D8D8D8"/>
+<line x1="24" y1="316" x2="936" y2="316" stroke="#D8D8D8"/>
+<rect x="24" y="332" width="24" height="20" rx="3" fill="#EAF3FA" stroke="#0072B2" stroke-width="1"/>
+<text x="56" y="346" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">trained with the edges of this group</text>
+<rect x="312" y="332" width="24" height="20" rx="3" fill="#FFFFFF" stroke="#C1500A" stroke-width="1.8"/>
+<text x="344" y="346" font-size="12.5" fill="#5F5F5F" font-weight="400" text-anchor="start" font-family="Geist, Inter, 'Helvetica Neue', Arial, sans-serif">trained without them: the reference model of the group</text>
+</svg>

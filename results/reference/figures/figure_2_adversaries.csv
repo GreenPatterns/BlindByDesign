@@ -1,0 +1,57 @@
+graph,panel,item,value,low,high,mark
+BitcoinOTC,"Trace, all trained edges",x1,9.25677017,6.04695349,12.4665868,above
+BitcoinOTC,"Trace, all trained edges",x3,16.829981,13.1279321,20.53203,above
+BitcoinOTC,"Trace, all trained edges",x10,26.3192375,21.4409628,31.1975122,above
+BitcoinOTC,"Trace, all trained edges",x30,34.3674057,28.3963323,40.3384791,above
+BitcoinOTC,Stranger: trust partners,x1,0.499113915,0.497134024,0.501093807,
+BitcoinOTC,Stranger: trust partners,x3,0.500593601,0.497817457,0.503369744,
+BitcoinOTC,Stranger: trust partners,x10,0.498756462,0.495886429,0.501626495,
+BitcoinOTC,Stranger: trust partners,x30,0.500116453,0.497248406,0.5029845,
+BitcoinOTC,Stranger: distrust partners,x1,0.501984987,0.498310066,0.505659908,
+BitcoinOTC,Stranger: distrust partners,x3,0.500243792,0.492674416,0.507813168,
+BitcoinOTC,Stranger: distrust partners,x10,0.508676713,0.501246739,0.516106688,above
+BitcoinOTC,Stranger: distrust partners,x30,0.50659594,0.499273791,0.513918089,
+BitcoinOTC,Acquaintance: trust partners,x1,0.500355709,0.497550034,0.503161384,
+BitcoinOTC,Acquaintance: trust partners,x3,0.503596445,0.499618055,0.507574836,
+BitcoinOTC,Acquaintance: trust partners,x10,0.500861959,0.496737145,0.504986773,
+BitcoinOTC,Acquaintance: trust partners,x30,0.499492051,0.495537303,0.503446799,
+BitcoinOTC,Acquaintance: distrust partners,x1,0.503517014,0.499313958,0.507720069,
+BitcoinOTC,Acquaintance: distrust partners,x3,0.496226526,0.487865821,0.504587231,
+BitcoinOTC,Acquaintance: distrust partners,x10,0.504038403,0.495255174,0.512821631,
+BitcoinOTC,Acquaintance: distrust partners,x30,0.502940411,0.494447351,0.511433472,
+BitcoinOTC,Observer: reads labels,x1,0.511842226,0.50794583,0.515738621,above
+BitcoinOTC,Observer: reads labels,x3,0.525927708,0.51786572,0.533989697,above
+BitcoinOTC,Observer: reads labels,x10,0.530483659,0.522346491,0.538620827,above
+BitcoinOTC,Observer: reads labels,x30,0.532555754,0.524366683,0.540744824,above
+BitcoinOTC,Insider: detects training,x1,0.51749253,0.513817818,0.521167242,above
+BitcoinOTC,Insider: detects training,x3,0.529299469,0.521334124,0.537264813,above
+BitcoinOTC,Insider: detects training,x10,0.537101594,0.528477766,0.545725421,above
+BitcoinOTC,Insider: detects training,x30,0.540131142,0.53145023,0.548812054,above
+BitcoinAlpha,"Trace, all trained edges",x1,18.3293888,12.8467271,23.8120506,above
+BitcoinAlpha,"Trace, all trained edges",x3,32.0147281,25.4751241,38.5543322,above
+BitcoinAlpha,"Trace, all trained edges",x10,44.6087337,36.9132822,52.3041852,above
+BitcoinAlpha,"Trace, all trained edges",x30,58.5675246,49.1733697,67.9616795,above
+BitcoinAlpha,Stranger: trust partners,x1,0.502524973,0.499241037,0.505808908,
+BitcoinAlpha,Stranger: trust partners,x3,0.503825006,0.499069264,0.508580748,
+BitcoinAlpha,Stranger: trust partners,x10,0.505412424,0.500337815,0.510487034,above
+BitcoinAlpha,Stranger: trust partners,x30,0.502371352,0.497676996,0.507065709,
+BitcoinAlpha,Stranger: distrust partners,x1,0.516255519,0.508943981,0.523567056,above
+BitcoinAlpha,Stranger: distrust partners,x3,0.51138598,0.496494806,0.526277154,
+BitcoinAlpha,Stranger: distrust partners,x10,0.528615791,0.512841782,0.5443898,above
+BitcoinAlpha,Stranger: distrust partners,x30,0.520342603,0.506088069,0.534597137,above
+BitcoinAlpha,Acquaintance: trust partners,x1,0.499101243,0.494648761,0.503553725,
+BitcoinAlpha,Acquaintance: trust partners,x3,0.500937171,0.49440809,0.507466253,
+BitcoinAlpha,Acquaintance: trust partners,x10,0.500422834,0.494058288,0.506787379,
+BitcoinAlpha,Acquaintance: trust partners,x30,0.502103024,0.495918416,0.508287632,
+BitcoinAlpha,Acquaintance: distrust partners,x1,0.508631085,0.499689019,0.51757315,
+BitcoinAlpha,Acquaintance: distrust partners,x3,0.505248404,0.486447167,0.524049641,
+BitcoinAlpha,Acquaintance: distrust partners,x10,0.525465681,0.507056044,0.543875318,above
+BitcoinAlpha,Acquaintance: distrust partners,x30,0.514000133,0.497875449,0.530124816,
+BitcoinAlpha,Observer: reads labels,x1,0.52228304,0.515510197,0.529055883,above
+BitcoinAlpha,Observer: reads labels,x3,0.53178104,0.518694697,0.544867384,above
+BitcoinAlpha,Observer: reads labels,x10,0.549305198,0.535410912,0.563199484,above
+BitcoinAlpha,Observer: reads labels,x30,0.557052043,0.542090939,0.572013146,above
+BitcoinAlpha,Insider: detects training,x1,0.515766531,0.510106448,0.521426613,above
+BitcoinAlpha,Insider: detects training,x3,0.527287138,0.516816591,0.537757684,above
+BitcoinAlpha,Insider: detects training,x10,0.538609601,0.527747062,0.549472141,above
+BitcoinAlpha,Insider: detects training,x30,0.555140399,0.543881798,0.566398999,above
